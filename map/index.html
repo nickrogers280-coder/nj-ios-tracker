@@ -673,11 +673,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* Layout: tax-map workbench. Left rail of filters + results, map fills the rest. */
 :root{
   --bg:#f3f4f1; --panel:#ffffff; --ink:#1d2321; --muted:#5d6762; --line:#d7dbd6; --land:#e9ebe6;
-  --t1:#c2410c; --t2:#d99a06; --t3:#7c3aed; --t4:#2f6fb3; --hwy:#3b3f3d; --us:#8a8f8c; --accent:#0f6b5c;
+  --t1:#c2410c; --t2:#d99a06; --t3:#7c3aed; --t4:#2f6fb3; --hwy:#ffd43b; --us:#f1f3f5; --accent:#0f6b5c;
   --display:"Archivo","IBM Plex Sans",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141816;--panel:#1b201e;--ink:#e6e9e6;--muted:#9aa49f;--line:#2e3532;--land:#1f2522;--t1:#f97316;--t2:#facc15;--t3:#a78bfa;--t4:#60a5fa;--hwy:#c9cfcb;--us:#6b7370;--accent:#34d3b4;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141816;--panel:#1b201e;--ink:#e6e9e6;--muted:#9aa49f;--line:#2e3532;--land:#1f2522;--t1:#f97316;--t2:#facc15;--t3:#a78bfa;--t4:#60a5fa;--hwy:#c9cfcb;--us:#6b7370;--accent:#34d3b4;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141816;--panel:#1b201e;--ink:#e6e9e6;--muted:#9aa49f;--line:#2e3532;--land:#1f2522;--t1:#f97316;--t2:#facc15;--t3:#a78bfa;--t4:#60a5fa;--hwy:#ffd43b;--us:#6b7370;--accent:#34d3b4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--panel:#1b201e;--ink:#e6e9e6;--muted:#9aa49f;--line:#2e3532;--land:#1f2522;--t1:#f97316;--t2:#facc15;--t3:#a78bfa;--t4:#60a5fa;--hwy:#ffd43b;--us:#6b7370;--accent:#34d3b4;color-scheme:dark}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px}
@@ -723,6 +723,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .leaflet-bar a{background:var(--panel);color:var(--ink);border-bottom-color:var(--line)}
 .leaflet-control-attribution{background:var(--panel)!important;color:var(--muted)!important}
 .mtoggle{display:none}
+.leaflet-control-layers{background:var(--panel);color:var(--ink);border:1px solid var(--line)!important;border-radius:6px;font-size:13px;padding:6px 10px}
+.leaflet-control-layers-base label{display:flex;gap:6px;align-items:center;cursor:pointer}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;z-index:500;pointer-events:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
@@ -762,7 +764,7 @@ body{margin:0}
     <label class="chk"><input type="checkbox" id="showz" checked>Show zone outlines</label>
   </div>
   <div class="list" id="list"><div class="lh">Largest parcels in view</div></div>
-  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owner names are blank in the public state parcel file. Switch to Aerial at top right of the map. Verify zoning with the town before relying on it.</div>
+  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owner names are blank in the public state parcel file. Satellite imagery by default; switch to the street map at top right. Verify zoning with the town before relying on it.</div>
 </aside>
 <div style="position:relative;min-height:0"><div id="map"></div><div class="loading" id="loading">Loading parcels…</div></div>
 </div>
@@ -775,9 +777,11 @@ const $=id=>document.getElementById(id);
 const map=L.map('map',{preferCanvas:true,zoomControl:true,attributionControl:true}).setView([40.72,-74.15],11);
 map.attributionControl.setPrefix('');
 map.attributionControl.addAttribution('NJOGIS · NJTPA · NJSEA');
-const baseLight=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'});
-const baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});
-baseLight.addTo(map); L.control.layers({'Street map':baseLight,'Aerial':baseSat},null,{position:'topright'}).addTo(map);
+const baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
+const satLabels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,pane:'overlayPane'});
+const baseStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'});
+const satellite=L.layerGroup([baseSat,satLabels]).addTo(map);
+L.control.layers({'Satellite':satellite,'Street map':baseStreet},null,{position:'topright',collapsed:false}).addTo(map);
 const R=L.canvas({padding:.3,tolerance:3});
 let P=null,Z=null,parcelLayer=null,zoneLayer=null,hwyLayer=null,muniLayer=null,hwyLabels=[];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -802,7 +806,7 @@ function draw(){
   $('dlab').textContent=+$('maxd').value>=5?'any':$('maxd').value;
   if(parcelLayer) map.removeLayer(parcelLayer);
   const ok=filt(); const fs=P.features.filter(ok);
-  parcelLayer=L.geoJSON({type:'FeatureCollection',features:fs},{renderer:R,style:f=>({color:tc(f.properties.t),weight:.8,fillColor:tc(f.properties.t),fillOpacity:.55,opacity:.9}),onEachFeature:(f,l)=>l.bindPopup(()=>popup(f),{maxWidth:330})}).addTo(map);
+  parcelLayer=L.geoJSON({type:'FeatureCollection',features:fs},{renderer:R,style:f=>({color:tc(f.properties.t),weight:.8,fillColor:tc(f.properties.t),fillOpacity:.6,opacity:1}),onEachFeature:(f,l)=>l.bindPopup(()=>popup(f),{maxWidth:330})}).addTo(map);
   if(zoneLayer){ $('showz').checked?zoneLayer.addTo(map):map.removeLayer(zoneLayer); zoneLayer.setStyle(zs); }
   const towns=new Set(fs.map(f=>P.zones[f.properties.k].m));
   $('sN').textContent=fs.length.toLocaleString(); $('sA').textContent=Math.round(fs.reduce((a,f)=>a+(f.properties.ac||0),0)).toLocaleString(); $('sT').textContent=towns.size;
@@ -821,7 +825,7 @@ function list(){
 function hstyle(f){const s=f.properties.s;return {renderer:R,color:s===300?css('--us'):css('--hwy'),weight:s===300?1.2:2.6,opacity:.9,interactive:false}}
 Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/munis.json'].map(u=>fetch(u).then(r=>r.json()))).then(([p,z,h,m])=>{
   P=p; Z=z;
-  muniLayer=L.geoJSON(m,{renderer:R,style:()=>({color:css('--muted'),weight:1,fill:false,interactive:false})}).addTo(map);
+  muniLayer=L.geoJSON(m,{renderer:R,style:()=>({color:'#ffffff',weight:1,opacity:.55,fill:false,interactive:false})}).addTo(map);
   hwyLayer=L.geoJSON(h,{renderer:R,style:hstyle}).addTo(map);
   zoneLayer=L.geoJSON(z,{renderer:R,style:zs,interactive:false});
   const cos=[...new Set(P.features.map(f=>f.properties.c))].sort(); cos.forEach(c=>$('county').add(new Option(c,c)));
@@ -833,7 +837,7 @@ Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/mu
   map.on('moveend',list);
 }).catch(e=>{console.error('LOADERR',e&&e.stack);$('loading').textContent='Map data did not load. Reload the page to try again.'});
 function zoomTo(){ if(parcelLayer&&parcelLayer.getLayers().length) map.fitBounds(parcelLayer.getBounds(),{padding:[20,20]}) }
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(parcelLayer){draw(); muniLayer.setStyle(()=>({color:css('--line'),fillColor:css('--land')})); hwyLayer.setStyle(hstyle)} });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(parcelLayer){draw();  hwyLayer.setStyle(hstyle)} });
 </script>
 
 </body>
