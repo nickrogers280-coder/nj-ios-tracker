@@ -15,6 +15,7 @@ Oakland,I-P,matched
 Florence,*,no zoning map layer yet
 Gloucester City,*,no zoning map layer yet
 Pennsauken,*,no zoning map layer yet
+Pine Hill,*,no zoning map layer yet
 Cedar Grove,M-1,"NOT FOUND in atlas; codes=GF,HRDA"
 Newark,I-2,matched
 Newark,PORT,matched
@@ -50,6 +51,7 @@ Woodbridge,M-1,matched
 Keansburg,LI,matched
 Little Silver,B-2,matched
 Matawan,IND,matched
+"Ocean Township (county unverified, code OC2941)",*,no zoning map layer yet
 Morris Township,I-21,matched
 Rockaway Township,B-2,matched
 Rockaway Township,PED,matched
@@ -75,6 +77,7 @@ Linden,LI-A,matched
 Linden,LI,matched
 Roselle,I,"NOT FOUND in atlas; codes=BUSINESS/COMMERCIALZONE,CENTRALROSELLEREVITALIZATIONPLAN,COMMERCIAL/RESIDENTIALTRANSITION,COMMERCIALINDUSTRIALZONE,COMMERCIALREDEVELOPMENT,INDUSTRIALZONE,NORTHCHESTNUTSTREETREDEVELOPMENTPLAN,PROFESSIONALOFFICEZONE,PUBLICUSEZONE,RESIDENCEA,RESIDENCEB,RESIDENCEC,RESIDENCED,RESIDENCEE,RESIDENCEF,ROSELL"
 Roselle,CI,"NOT FOUND in atlas; codes=BUSINESS/COMMERCIALZONE,CENTRALROSELLEREVITALIZATIONPLAN,COMMERCIAL/RESIDENTIALTRANSITION,COMMERCIALINDUSTRIALZONE,COMMERCIALREDEVELOPMENT,INDUSTRIALZONE,NORTHCHESTNUTSTREETREDEVELOPMENTPLAN,PROFESSIONALOFFICEZONE,PUBLICUSEZONE,RESIDENCEA,RESIDENCEB,RESIDENCEC,RESIDENCED,RESIDENCEE,RESIDENCEF,ROSELL"
+Oxford Township,LI,matched
 Pohatcong,I,matched
 Pohatcong,Q,matched
 Buena,I-2/OC,"NOT FOUND in atlas; codes=AP,APC,API,FA1,FA2,FA3,LRA,PA,PB2,PI,PR3,PR4,PT,PVI,PVR1,PVR2,PVRC,RDI,RDR1,RDR1C,RDR1I,RDR2"
@@ -99,8 +102,9 @@ South Plainfield,M-2,matched
 Aberdeen,MFG,matched
 Aberdeen,LI,matched
 Howell,SED-1,matched
+"Ocean Township (county unverified, code OC4082)",*,no zoning map layer yet
 Jefferson,C-2,matched
-Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=C,GB,MC,RA,RB"
+Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=CM,CN,CPHD,CV,ML1,ML2,ML3,ML4,ML5,PA,PF,PI,PV,PW,R10,R15,R20,R40,R6,R75,RC,RC75,RH,RL,RL/AC,RM,RMF"
 Lakehurst,LI,matched
 Little Egg Harbor,LI,matched
 Clifton,M-2,matched
@@ -140,6 +144,7 @@ Hanover,(industrial zones),"NOT FOUND in atlas; codes=A,AH1,B,B10,B10W,BP2,DS,I,
 Roxbury,(nonresidential zones),"NOT FOUND in atlas; codes=AH10,AH11,AH2,AH3,AH3A,AH3B,AH4,AH5,AH6,AH7,AH8,AH9,B1,B1A,B2,B3,GU,I1,I10,I3,I5,LI/OR,MFR,MMFR,OB,OR5,OS,PO/LI,PO/R,R1,R18,R2,R25,R3,R4,R5,R6,RR,RR5"
 Hawthorne,I-1,matched
 Raritan Borough,*,no zoning map layer yet
+Ogdensburg,I/C,"NOT FOUND in atlas; codes=BC,C/R,I/C,LI/C,PC,R10,R100,R15,R30,R40"
 Clark,CI,matched
 Clark,LCI,matched
 Garwood,LI,matched
