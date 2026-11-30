@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NJ IOS Parcel Map</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -725,7 +730,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .head,.filters{padding-right:max(16px,env(safe-area-inset-right,0px))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0}
 </style>
+</head>
+<body>
 <div class="app">
 <aside>
   <div class="head">
@@ -754,7 +762,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <label class="chk"><input type="checkbox" id="showz" checked>Show zone outlines</label>
   </div>
   <div class="list" id="list"><div class="lh">Largest parcels in view</div></div>
-  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owner names are blank in the public state parcel file. No aerial basemap here; each parcel links to Google Maps. Verify zoning with the town before relying on it.</div>
+  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owner names are blank in the public state parcel file. Switch to Aerial at top right of the map. Verify zoning with the town before relying on it.</div>
 </aside>
 <div style="position:relative;min-height:0"><div id="map"></div><div class="loading" id="loading">Loading parcels…</div></div>
 </div>
@@ -767,6 +775,9 @@ const $=id=>document.getElementById(id);
 const map=L.map('map',{preferCanvas:true,zoomControl:true,attributionControl:true}).setView([40.72,-74.15],11);
 map.attributionControl.setPrefix('');
 map.attributionControl.addAttribution('NJOGIS · NJTPA · NJSEA');
+const baseLight=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'});
+const baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});
+baseLight.addTo(map); L.control.layers({'Street map':baseLight,'Aerial':baseSat},null,{position:'topright'}).addTo(map);
 const R=L.canvas({padding:.3,tolerance:3});
 let P=null,Z=null,parcelLayer=null,zoneLayer=null,hwyLayer=null,muniLayer=null,hwyLabels=[];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -810,7 +821,7 @@ function list(){
 function hstyle(f){const s=f.properties.s;return {renderer:R,color:s===300?css('--us'):css('--hwy'),weight:s===300?1.2:2.6,opacity:.9,interactive:false}}
 Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/munis.json'].map(u=>fetch(u).then(r=>r.json()))).then(([p,z,h,m])=>{
   P=p; Z=z;
-  muniLayer=L.geoJSON(m,{renderer:R,style:()=>({color:css('--line'),weight:1,fillColor:css('--land'),fillOpacity:1,interactive:false})}).addTo(map);
+  muniLayer=L.geoJSON(m,{renderer:R,style:()=>({color:css('--muted'),weight:1,fill:false,interactive:false})}).addTo(map);
   hwyLayer=L.geoJSON(h,{renderer:R,style:hstyle}).addTo(map);
   zoneLayer=L.geoJSON(z,{renderer:R,style:zs,interactive:false});
   const cos=[...new Set(P.features.map(f=>f.properties.c))].sort(); cos.forEach(c=>$('county').add(new Option(c,c)));
@@ -824,3 +835,6 @@ Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/mu
 function zoomTo(){ if(parcelLayer&&parcelLayer.getLayers().length) map.fitBounds(parcelLayer.getBounds(),{padding:[20,20]}) }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(parcelLayer){draw(); muniLayer.setStyle(()=>({color:css('--line'),fillColor:css('--land')})); hwyLayer.setStyle(hstyle)} });
 </script>
+
+</body>
+</html>
