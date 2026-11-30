@@ -9,7 +9,10 @@ Lyndhurst,M-2,matched
 Lyndhurst,M-1,matched
 Lyndhurst,C-GI,matched
 Lyndhurst,B,matched
+Oakland,I-1,matched
+Oakland,I-P,matched
 Florence,*,no zoning map layer yet
+Gloucester City,*,no zoning map layer yet
 Pennsauken,*,no zoning map layer yet
 Newark,I-2,matched
 Newark,PORT,matched
@@ -34,15 +37,18 @@ Hamilton Township,*,no zoning map layer yet
 Carteret,HI-B,matched
 Carteret,HI-A,matched
 Carteret,LI,matched
+Middlesex Borough,*,no zoning map layer yet
 South Amboy,M-2,matched
 South Amboy,M-1,matched
 Woodbridge,M-1/SR,matched
 Woodbridge,M-2,matched
 Woodbridge,M-1,matched
+Morris Township,I-21,matched
 Rockaway Township,B-2,matched
 Rockaway Township,PED,matched
 Wayne,I,matched
 Carneys Point,*,no zoning map layer yet
+Bound Brook,I-P,matched
 Branchburg,(zones in LDO § 3-15 and § 3-16),"NOT FOUND in atlas; codes=AH1,AH2,CF,I1,I2,LD,LD/C,LD/C2,MDR,MH,NBH,O,OL,R/S1,R/S2,R3,RRC,U,VB,VR"
 Bridgewater,M-1A,matched
 Bridgewater,M1-C,matched
@@ -71,50 +77,69 @@ Saddle Brook,I,matched
 Saddle Brook,EP,matched
 Bordentown Township,GC-II,matched
 Bordentown Township,REO,matched
+Belleville,(truck terminal zones),"NOT FOUND in atlas; codes=OSPB,OSPR,SLH,SLR"
 Edison,L-I,matched
 Edison,RRRD,matched
 Edison,R-I-1,matched
 South Plainfield,M-3 / M-3A,matched
 South Plainfield,M-2,matched
+Clifton,M-2,matched
+Clifton,M-1,matched
 Oldmans,*,no zoning map layer yet
+Somerville,(highway business zones),"NOT FOUND in atlas; codes=B1,B2,B3,B4,B5,B6,CG,G,H,I1,I2,POR,R1,R2,R3,SC"
 Rahway,I-L,matched
 Rahway,B-3,matched
 Rahway,I-H,matched
 Carlstadt,HI,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
 Carlstadt,LI-I / LI-II,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
+Ramsey,(industrial zones),"NOT FOUND in atlas; codes=B1,B1A,B2,B3,IP,LO,PUD,R1,R2,R3,R4,R5,R5A,T3,T6"
 Teterboro,LID,"NOT FOUND in atlas; codes=A,I,RA,RA1,RA2"
+Delran,*,no zoning map layer yet
+Bellmawr,*,no zoning map layer yet
 Perth Amboy,M-3,matched
 Perth Amboy,M-2,matched
 Perth Amboy,M-1,matched
+Mount Arlington,(all zones),"NOT FOUND in atlas; codes=B1,HMC,OB,OSGU,PUD,RA15,RA30,RA40,RA75,RC,RG5,RPRD,SRC,SRCB"
 Kenilworth,(industrial zones),"NOT FOUND in atlas; codes=AC,BD,C,CE,CS,G,I,OR,P,R5,R5A,R6"
 Union Township,C/I,matched
 South Hackensack,C,matched
 Wood-Ridge,LIP,matched
 Mansfield,(commercial/industrial zones),"NOT FOUND in atlas; codes=A,B1,B2,I,I/PO,R1,R2,R3"
 Fairfield,L-1 / L-2 / C-3,matched
+Woolwich,*,no zoning map layer yet
 Clinton Township,(commercial/industrial zones),"NOT FOUND in atlas; codes=AH1,AH2,AH3,AH4,AH5,AH6,AH7,AH8,C1,CROM,OB1,OB2,RC,ROM1,ROM2,ROM3,RR4,RR4S,SR,VR"
+West Windsor,*,no zoning map layer yet
+Dunellen,I,matched
 Old Bridge,EDO,"NOT FOUND in atlas; codes=AF,AR,CC,CM,CR,EDO1,EDO3,ER,H,IH1,IH2,MUIH,OG,PRC,R12,R120,R15,R20,R30,R40,R5,R6,R7,R80,R9,ROUTE9MUIH,SD,TCD"
 Piscataway,LI-1 / LI-2 / LI-5 / M-1 / M-2 / M-5,matched
 East Hanover,I-1 / I-3,matched
 Hanover,(industrial zones),"NOT FOUND in atlas; codes=A,AH1,B,B10,B10W,BP2,DS,I,I2,I4,I5,IB2,IB3,IP,IP2,IR,OBDS,OBRL,OBRL3,OS,PU,R10,R10A,R15,R21,R25,R30,R40,R40N,RA,RM,RM2,RM3,RM4,RM5,RM6,RM7,TC,WC"
 Roxbury,(nonresidential zones),"NOT FOUND in atlas; codes=AH10,AH11,AH2,AH3,AH3A,AH3B,AH4,AH5,AH6,AH7,AH8,AH9,B1,B1A,B2,B3,GU,I1,I10,I3,I5,LI/OR,MFR,MMFR,OB,OR5,OS,PO/LI,PO/R,R1,R18,R2,R25,R3,R4,R5,R6,RR,RR5"
+Hawthorne,I-1,matched
+Raritan Borough,*,no zoning map layer yet
 Clark,CI,matched
 Clark,LCI,matched
+Fair Lawn,I-1 / I-2 / I-2-ER,matched
 Hackensack,All nonresidential,"NOT FOUND in atlas; codes=B1,B2,B3,B4,HRO,M1,O,R100,R2,R2B,R3,R3A,R3B,R4,R50,R60,R75,UN"
 Moonachie,Town zones,"NOT FOUND in atlas; codes=B1,B2,M,MHP,R1,R2"
 Rutherford,Town zones,"NOT FOUND in atlas; codes=B1,B2,B3,B3/SH,B4,CP,EC,HC,LIA,ORD,PCD,R1,R2,R3,R4,RA,TC,URIA"
+Burlington City,*,no zoning map layer yet
 Burlington Township,*,no zoning map layer yet
 Mount Laurel,*,no zoning map layer yet
 Cherry Hill,*,no zoning map layer yet
 Readington,(all zones),"NOT FOUND in atlas; codes=AR,ARAH1,ARAH2,ARAH3,B,HR,MFAH2,MFAH3,MFAH4,MFAH5,NSRA,PND,PND/SCV,PND1,PND2,PO,R1,RO,ROM1,ROM1/WMG,ROM2,RR,SC2,SRR,VC,VH,VR,VR/SC4,VR1,VRAH1"
+Ewing,*,no zoning map layer yet
 Robbinsville,*,no zoning map layer yet
 Cranbury,(all zones),"NOT FOUND in atlas; codes=A100,CM,GC,HC,HM,ILI,RAH,RAR,RLD1,RLD3,RLI,RML,RMLIII,RO/LI,V/HR,VC"
 Metuchen,LI,matched
 North Brunswick,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,C4,ERR,GO,I1,I2,OR,PUD,PUDII,R1,R2,R3,R4,R5,R6(PRD),R7,RM,RTD,TMU"
 Denville,(business/industrial zones),"NOT FOUND in atlas; codes=A1,AOB,ASCH,B1,B2,B2A,B3,B4,C,ELRA,HW,I1,I2,OB1,OB3,OB4,PARC,POS,R1,R1A,R1B,R2,R2A,R3,R4,RC,T1,T4,T5,T6,T7"
+Montville,(all zones),"NOT FOUND in atlas; codes=AH1,AH2,AH4,AHR1,AHR2,B1,B2,B3,B4,B5,I1A,I1B,I2,I2A,LR,OB1,OB1A,OB2A,OB3,OB4,OB5,PBR,PURD,R120,R15,R20A,R20B,R20C,R27A,R27B,R27C,R27D,R27E,R27F,R43,R80,TC1,TC2,TH/MFD"
 Little Falls,I,"NOT FOUND in atlas; codes=B1,B2,B3,B4,LI,LICU,MDR,PI,R1A,R1B,R1C,R2,TVCBD,TVMD,TVR2"
 Totowa,I-1 / I-2 / I-3,matched
 Woodland Park,(all),"NOT FOUND in atlas; codes=AIR,CBD,HO,MO,MXD,NC,OSR,RA,RB,RC,RD,RE,RF,RG,RGC,RH,RM,SCRD"
+Bernards,(all zones),"NOT FOUND in atlas; codes=B1,B2,B3,B4,B5,E1,E2,E3,E4,E5,M1,P1,P2,P3,P4,P5,PUD5,R1,R2,R3,R4,R5,R6,R7,RC1,RC2,RC3,RC4,SH1,SH2,SH3"
+Manville,(all zones),"NOT FOUND in atlas; codes=C,EDD,I,M,R(10000SF),R(5000SF),R(6000SF),R(7500SF),R(8000SF)"
 Cranford,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,DB,DC,DT,E1,IMR,NC,O1,O2,ORC,P1,R1,R2,R3,R4,R5,R6,R7,R8,RARR,RCC,RR,RSC1,RWG,VC"
 Springfield,(business zones),"NOT FOUND in atlas; codes=AH17,AH18,AH242,AH7/RCA,AHSC,GC,HC,I20,I40,MR,NC,O,OSGU,PUD,S120,S60,S75"
 Lopatcong,ROM,matched

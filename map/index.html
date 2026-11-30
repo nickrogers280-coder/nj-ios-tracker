@@ -673,16 +673,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* Layout: tax-map workbench. Left rail of filters + results, map fills the rest. */
 :root{
   --bg:#f3f4f1; --panel:#ffffff; --ink:#1d2321; --muted:#5d6762; --line:#d7dbd6; --land:#e9ebe6;
-  --t1:#c2410c; --t2:#d99a06; --t3:#7c3aed; --t4:#2f6fb3; --hwy:#ffd43b; --us:#f1f3f5; --accent:#0f6b5c;
+  --t1:#c2410c; --t2:#d99a06; --t3:#7c3aed; --t4:#2f6fb3; --t6:#0d9488; --t7:#db2777; --hwy:#ffd43b; --us:#f1f3f5; --accent:#0f6b5c;
   --display:"Archivo","IBM Plex Sans",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141816;--panel:#1b201e;--ink:#e6e9e6;--muted:#9aa49f;--line:#2e3532;--land:#1f2522;--t1:#f97316;--t2:#facc15;--t3:#a78bfa;--t4:#60a5fa;--hwy:#ffd43b;--us:#6b7370;--accent:#34d3b4;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141816;--panel:#1b201e;--ink:#e6e9e6;--muted:#9aa49f;--line:#2e3532;--land:#1f2522;--t1:#f97316;--t2:#facc15;--t3:#a78bfa;--t4:#60a5fa;--hwy:#ffd43b;--us:#6b7370;--accent:#34d3b4;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141816;--panel:#1b201e;--ink:#e6e9e6;--muted:#9aa49f;--line:#2e3532;--land:#1f2522;--t1:#f97316;--t2:#facc15;--t3:#a78bfa;--t4:#60a5fa;--t6:#2dd4bf;--t7:#f472b6;--hwy:#ffd43b;--us:#6b7370;--accent:#34d3b4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--panel:#1b201e;--ink:#e6e9e6;--muted:#9aa49f;--line:#2e3532;--land:#1f2522;--t1:#f97316;--t2:#facc15;--t3:#a78bfa;--t4:#60a5fa;--t6:#2dd4bf;--t7:#f472b6;--hwy:#ffd43b;--us:#6b7370;--accent:#34d3b4;color-scheme:dark}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px}
 .app{display:grid;grid-template-columns:340px 1fr;height:100%;min-height:0}
-aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:auto}
 .head{padding-block:16px 12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;border-bottom:1px solid var(--line)}
 h1{font-family:var(--display);font-size:20px;margin:0;letter-spacing:.01em;text-wrap:balance}
 .sub{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.45}
@@ -697,7 +697,7 @@ h1{font-family:var(--display);font-size:20px;margin:0;letter-spacing:.01em;text-
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 select,input[type=number]{width:100%;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--accent)}
-.list{overflow:auto;flex:1;min-height:0}
+.list{overflow:auto;flex:1 0 260px;min-height:260px}
 .list .lh{padding:10px 16px 6px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);position:sticky;top:0;background:var(--panel)}
 .item{display:grid;grid-template-columns:4px 1fr auto;gap:10px;padding:8px 16px;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:inherit;font:inherit}
 .item:hover,.item:focus-visible{background:var(--land);outline:none}
@@ -723,8 +723,6 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .leaflet-bar a{background:var(--panel);color:var(--ink);border-bottom-color:var(--line)}
 .leaflet-control-attribution{background:var(--panel)!important;color:var(--muted)!important}
 .mtoggle{display:none}
-.leaflet-control-layers{background:var(--panel);color:var(--ink);border:1px solid var(--line)!important;border-radius:6px;font-size:13px;padding:6px 10px}
-.leaflet-control-layers-base label{display:flex;gap:6px;align-items:center;cursor:pointer}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;z-index:500;pointer-events:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
@@ -732,6 +730,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .head,.filters{padding-right:max(16px,env(safe-area-inset-right,0px))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.leaflet-control-layers{background:var(--panel);color:var(--ink);border:1px solid var(--line)!important;border-radius:6px;font-size:13px;padding:6px 10px}
+.leaflet-control-layers-base label{display:flex;gap:6px;align-items:center;cursor:pointer}
 body{margin:0}
 </style>
 </head>
@@ -740,7 +740,7 @@ body{margin:0}
 <aside>
   <div class="head">
     <h1>NJ IOS Parcel Map</h1>
-    <div class="sub">Blocks and lots in zones where industrial outdoor storage uses are allowed under current zoning (grandfathered uses excluded). Covers the towns reviewed so far in north Jersey plus the Meadowlands District; South Jersey zone maps are being added.</div>
+    <div class="sub">Blocks and lots in zones where industrial outdoor storage uses are allowed under current zoning (grandfathered uses excluded). Statewide. Reviewed towns show their IOS status; every other industrial zone in NJ shows as use review pending, and South Jersey towns without a zoning map show their industrial-class lots.</div>
     <div class="stats"><div class="stat"><b id="sN">–</b><span>Parcels shown</span></div><div class="stat"><b id="sA">–</b><span>Acres</span></div><div class="stat"><b id="sT">–</b><span>Towns</span></div></div>
   </div>
   <div class="filters">
@@ -750,6 +750,9 @@ body{margin:0}
         <label><input type="checkbox" id="t2" checked><span class="sw" style="background:var(--t2)"></span>Conditional / special exception</label>
         <label><input type="checkbox" id="t3"><span class="sw" style="background:var(--t3)"></span>Unclear, needs code review</label>
         <label><input type="checkbox" id="t4"><span class="sw" style="background:var(--t4)"></span>Accessory only</label>
+        <label><input type="checkbox" id="t6" checked><span class="sw" style="background:var(--t6)"></span>Industrial zone, use review pending</label>
+        <label><input type="checkbox" id="t7" checked><span class="sw" style="background:var(--t7)"></span>Industrial tax class, no zoning map (South Jersey)</label>
+        <div class="sub" id="lazy" style="margin-top:2px">Pending-review lots load as you zoom in or pick a county.</div>
       </div></div>
     <div class="row">
       <div><div class="lbl">County</div><select id="county"><option value="">All counties</option></select></div>
@@ -764,17 +767,17 @@ body{margin:0}
     <label class="chk"><input type="checkbox" id="showz" checked>Show zone outlines</label>
   </div>
   <div class="list" id="list"><div class="lh">Largest parcels in view</div></div>
-  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owner names are blank in the public state parcel file. Satellite imagery by default; switch to the street map at top right. Verify zoning with the town before relying on it.</div>
+  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owners come from county tax records for the top targets so far. Building square footage only shows where the tax record lists it. Satellite imagery by default; switch to the street map at top right. Verify zoning with the town before relying on it.</div>
 </aside>
 <div style="position:relative;min-height:0"><div id="map"></div><div class="loading" id="loading">Loading parcels…</div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const TL={1:'Permitted by right',2:'Conditional / special exception',3:'Unclear, needs code review',4:'Accessory only'};
+const TL={1:'Permitted by right',2:'Conditional / special exception',3:'Unclear, needs code review',4:'Accessory only',6:'Industrial zone, use review pending',7:'Industrial tax class, no zoning map'};
 const tc=t=>css('--t'+t);
 const $=id=>document.getElementById(id);
-const map=L.map('map',{preferCanvas:true,zoomControl:true,attributionControl:true}).setView([40.72,-74.15],11);
+const map=L.map('map',{preferCanvas:true,zoomControl:true,attributionControl:true}).fitBounds([[38.93,-75.56],[41.36,-73.89]]);
 map.attributionControl.setPrefix('');
 map.attributionControl.addAttribution('NJOGIS · NJTPA · NJSEA');
 const baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
@@ -783,15 +786,24 @@ const baseStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/servic
 const satellite=L.layerGroup([baseSat,satLabels]).addTo(map);
 L.control.layers({'Satellite':satellite,'Street map':baseStreet},null,{position:'topright',collapsed:false}).addTo(map);
 const R=L.canvas({padding:.3,tolerance:3});
-let P=null,Z=null,parcelLayer=null,zoneLayer=null,hwyLayer=null,muniLayer=null,hwyLabels=[];
+let IDX=null,LOADED=new Set(),LOADING=new Set(),P=null,Z=null,parcelLayer=null,zoneLayer=null,hwyLayer=null,muniLayer=null,hwyLabels=[];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function centroid(g){const b=L.geoJSON(g).getBounds().getCenter();return b}
+function money(v){return v==null||v===''||isNaN(+v)?'–':'$'+Math.round(+v).toLocaleString()}
+function ddate(v){if(v==null||v==='')return '';const t=String(Math.round(+v)).padStart(6,'0');if(t==='000000'||t.length!==6)return '';const y=+t.slice(0,2);return (y>30?'19':'20')+t.slice(0,2)+'-'+t.slice(2,4)+'-'+t.slice(4,6)}
 function popup(f){
   const p=f.properties,z=P.zones[p.k],c=centroid(f.geometry);
   const g='https://www.google.com/maps/search/?api=1&query='+c.lat.toFixed(6)+','+c.lng.toFixed(6);
   return `<div class="pp"><span class="pill" style="background:${tc(p.t)}">${esc(TL[p.t])}</span>
   <h3>${esc(p.a||'No address on record')}</h3><div class="bl">${esc(z.m)} · Block ${esc(p.b)} Lot ${esc(p.l)}${p.q?' Q '+esc(p.q):''}</div>
-  <dl><dt>Acres (GIS)</dt><dd>${p.ac??'–'}</dd><dt>Tax class</dt><dd>${esc(p.pc)}</dd>
+  <dl><dt>Owner</dt><dd>${p.o?esc(p.o)+(p.ot?` <span class="bl">(${esc(p.ot)})</span>`:''):'<span class="bl">Not pulled yet (top targets only so far)</span>'}</dd>
+  <dt>Lot size</dt><dd>${p.ac!=null?p.ac.toLocaleString()+' ac · '+Math.round(p.ac*43560).toLocaleString()+' sf':'–'}</dd>
+  <dt>Building</dt><dd>${p.sf?p.sf.toLocaleString()+' sf · ':''}${esc(p.bd||'None listed')}${p.yr?' · built '+p.yr:''}</dd>
+  ${p.fn?`<dt>Facility</dt><dd>${esc(p.fn)}</dd>`:''}
+  <dt>Tax class</dt><dd>${esc(p.pc)}</dd>
+  <dt>Assessed</dt><dd>${money(p.nv)}${(p.lv||p.iv)?` <span class="bl">(land ${money(p.lv)}, impr. ${money(p.iv)})</span>`:''}</dd>
+  ${p.tx?`<dt>Taxes</dt><dd>${money(p.tx)} / yr</dd>`:''}
+  <dt>Last sale</dt><dd>${p.sp>100?money(p.sp):'–'}${ddate(p.sd)?' · '+ddate(p.sd):''}</dd>
   <dt>Zone</dt><dd>${esc(z.z)} ${esc(z.zn)}</dd><dt>Ordinance</dt><dd>${z.src?`<a href="${esc(z.src)}" target="_blank" rel="noopener">${esc(z.os||'Code')}</a>`:esc(z.os)}</dd>
   <dt>Interchange</dt><dd>${p.dh!=null?p.dh+' mi':'–'}${p.nh?' · '+esc(p.nh):''}</dd><dt>Checked</dt><dd>${esc(z.v)}</dd>${p.rd?`<dt>Redevelopment</dt><dd>${esc(p.rd)} (plan may override zone)</dd>`:''}</dl>
   ${p.f?`<div class="bl" style="color:var(--t1)">${esc(p.f)}</div>`:''}
@@ -799,7 +811,7 @@ function popup(f){
   <div style="margin-top:8px"><a href="${g}" target="_blank" rel="noopener">Open aerial in Google Maps ↗</a></div></div>`;
 }
 function filt(){
-  const tiers=[1,2,3,4].filter(t=>$('t'+t).checked), co=$('county').value, tw=$('town').value, mi=+$('minac').value||0, md=+$('maxd').value, hr=$('hideres').checked, hd=$('hiderd').checked;
+  const tiers=[1,2,3,4,6,7].filter(t=>$('t'+t).checked), co=$('county').value, tw=$('town').value, mi=+$('minac').value||0, md=+$('maxd').value, hr=$('hideres').checked, hd=$('hiderd').checked;
   return f=>{const p=f.properties;return tiers.includes(p.t)&&(!co||p.c===co)&&(!tw||P.zones[p.k].m===tw)&&((p.ac??0)>=mi)&&(md>=5||(p.dh!=null&&p.dh<=md))&&!(hr&&p.f)&&!(hd&&p.rd)};
 }
 function draw(){
@@ -807,12 +819,12 @@ function draw(){
   if(parcelLayer) map.removeLayer(parcelLayer);
   const ok=filt(); const fs=P.features.filter(ok);
   parcelLayer=L.geoJSON({type:'FeatureCollection',features:fs},{renderer:R,style:f=>({color:tc(f.properties.t),weight:.8,fillColor:tc(f.properties.t),fillOpacity:.6,opacity:1}),onEachFeature:(f,l)=>l.bindPopup(()=>popup(f),{maxWidth:330})}).addTo(map);
-  if(zoneLayer){ $('showz').checked?zoneLayer.addTo(map):map.removeLayer(zoneLayer); zoneLayer.setStyle(zs); }
+  if(zoneLayer){ $('showz').checked?zoneLayer.addTo(map):map.removeLayer(zoneLayer); zoneLayer.setStyle(zs); parcelLayer.bringToFront(); }
   const towns=new Set(fs.map(f=>P.zones[f.properties.k].m));
   $('sN').textContent=fs.length.toLocaleString(); $('sA').textContent=Math.round(fs.reduce((a,f)=>a+(f.properties.ac||0),0)).toLocaleString(); $('sT').textContent=towns.size;
   list();
 }
-function zs(f){const tiers=[1,2,3,4].filter(t=>$('t'+t).checked);const on=tiers.includes(f.properties.t);return {renderer:R,color:f.properties.t===5?css('--muted'):tc(f.properties.t),weight:on?1.2:.6,dashArray:f.properties.t===5?'3 3':null,fill:false,opacity:on?.8:.35}}
+function zs(f){const tiers=[1,2,3,4,6,7].filter(t=>$('t'+t).checked);const on=tiers.includes(f.properties.t);return {renderer:R,color:f.properties.t===5?css('--muted'):tc(f.properties.t),weight:on?1.2:.6,dashArray:f.properties.t===5?'3 3':null,fill:f.properties.t!==5&&on,fillColor:tc(f.properties.t),fillOpacity:.18,opacity:on?.8:.35}}
 function list(){
   if(!parcelLayer) return; const b=map.getBounds(); const rows=[];
   parcelLayer.eachLayer(l=>{const c=l.getBounds().getCenter(); if(b.contains(c)) rows.push(l)});
@@ -823,21 +835,30 @@ function list(){
     b.onclick=()=>{map.fitBounds(l.getBounds(),{maxZoom:17});l.openPopup()}; el.appendChild(b)});
 }
 function hstyle(f){const s=f.properties.s;return {renderer:R,color:s===300?css('--us'):css('--hwy'),weight:s===300?1.2:2.6,opacity:.9,interactive:false}}
-Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/munis.json'].map(u=>fetch(u).then(r=>r.json()))).then(([p,z,h,m])=>{
-  P=p; Z=z;
+function need(){ if(!IDX||!($('t6').checked||$('t7').checked)) return [];
+  const co=$('county').value, b=map.getBounds();
+  return Object.entries(IDX.counties).filter(([c,v])=>co?c===co:(map.getZoom()>=12&&b.intersects(L.latLngBounds([v.bb[1],v.bb[0]],[v.bb[3],v.bb[2]])))).map(([c])=>c).filter(c=>!LOADED.has(c)&&!LOADING.has(c)); }
+function ensure(){ const cs=need(); if(!cs.length) return Promise.resolve(false);
+  cs.forEach(c=>LOADING.add(c)); $('loading').hidden=false; $('loading').textContent='Loading '+cs.join(', ')+'…';
+  return Promise.all(cs.map(c=>fetch('data/'+IDX.counties[c].f).then(r=>r.json()).then(j=>{P.features.push(...j.features);LOADED.add(c);LOADING.delete(c)}))).then(()=>{$('loading').hidden=true;lazyNote();return true}).catch(e=>{console.error(e);$('loading').textContent='Some county data did not load. Reload to try again.'}); }
+function lazyNote(){ if(!IDX) return; const rest=Object.entries(IDX.counties).filter(([c])=>!LOADED.has(c)); const n=rest.reduce((a,[,v])=>a+v.n,0);
+  $('lazy').textContent=rest.length?`${n.toLocaleString()} pending-review lots in ${rest.length} counties load as you zoom in or pick a county.`:'All counties loaded.'; }
+Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/munis.json','data/index.json'].map(u=>fetch(u).then(r=>r.json()))).then(([p,z,h,m,ix])=>{
+  P=p; Z=z; IDX=ix; lazyNote();
   muniLayer=L.geoJSON(m,{renderer:R,style:()=>({color:'#ffffff',weight:1,opacity:.55,fill:false,interactive:false})}).addTo(map);
   hwyLayer=L.geoJSON(h,{renderer:R,style:hstyle}).addTo(map);
   zoneLayer=L.geoJSON(z,{renderer:R,style:zs,interactive:false});
-  const cos=[...new Set(P.features.map(f=>f.properties.c))].sort(); cos.forEach(c=>$('county').add(new Option(c,c)));
+  const cos=[...new Set([...P.features.map(f=>f.properties.c),...Object.keys(IDX.counties)])].filter(Boolean).sort(); cos.forEach(c=>$('county').add(new Option(c,c)));
   const fillTowns=()=>{const co=$('county').value;const ts=[...new Set(P.features.filter(f=>!co||f.properties.c===co).map(f=>P.zones[f.properties.k].m))].sort();$('town').innerHTML='<option value="">All towns</option>';ts.forEach(t=>$('town').add(new Option(t,t)))};
-  fillTowns(); $('county').onchange=()=>{fillTowns();draw();zoomTo()}; $('town').onchange=()=>{draw();zoomTo()};
-  ['t1','t2','t3','t4','minac','maxd','hideres','hiderd','showz'].forEach(id=>$(id).addEventListener('input',draw));
+  fillTowns(); $('county').onchange=()=>{ensure().then(()=>{fillTowns();draw();zoomTo()})}; $('town').onchange=()=>{draw();zoomTo()};
+  ['t6','t7'].forEach(id=>$(id).addEventListener('input',()=>ensure().then(n=>n&&(fillTowns(),draw()))));
+  ['t1','t2','t3','t4','t6','t7','minac','maxd','hideres','hiderd','showz'].forEach(id=>$(id).addEventListener('input',draw));
   const lg=L.control({position:'bottomright'}); lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=`<div><i style="background:var(--hwy);height:4px"></i>Turnpike, Parkway, Interstate</div><div><i style="background:var(--us)"></i>US highway</div><div><i style="border-top:1px dashed var(--muted);height:0"></i>Reviewed zone, IOS not permitted</div>`;return d}; lg.addTo(map);
   draw(); $('loading').hidden=true;
-  map.on('moveend',list);
+  map.on('moveend',()=>{list();ensure().then(n=>{if(n){fillTowns();draw()}})});
 }).catch(e=>{console.error('LOADERR',e&&e.stack);$('loading').textContent='Map data did not load. Reload the page to try again.'});
 function zoomTo(){ if(parcelLayer&&parcelLayer.getLayers().length) map.fitBounds(parcelLayer.getBounds(),{padding:[20,20]}) }
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(parcelLayer){draw();  hwyLayer.setStyle(hstyle)} });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(parcelLayer){draw(); hwyLayer.setStyle(hstyle)} });
 </script>
 
 </body>
