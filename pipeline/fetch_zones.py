@@ -33,6 +33,7 @@ def jname(m):
     c = [k for k in juris if k.lower().startswith(m.lower()) and k.lower() != 'little ferry']
     return c[0] if c else None
 
+NJTPA = {'Bergen','Essex','Hudson','Hunterdon','Middlesex','Monmouth','Morris','Ocean','Passaic','Somerset','Sussex','Union','Warren'}
 ALIAS = {}  # only codes confirmed by the zoning review (zoning_atlas_code) are used
 recs, report = [], []
 by_muni = {}
@@ -54,11 +55,12 @@ for muni, lst in by_muni.items():
             for part in str(f['properties'][fld] or '').split(','):
                 ex.append({'type': 'Feature', 'geometry': f['geometry'], 'properties': {'Zoning_Code': part.strip(), 'Overlay': 'No'}})
         feats = ex
-    elif not j:
+    elif not j or (lst[0][0].get('county') or '') not in NJTPA:
         feats = []
         for url, mf, fld, nm in [('https://services5.arcgis.com/ALQeR5k3182nooX1/arcgis/rest/services/Zoning_2016/FeatureServer/0/query', 'MUN', 'Zone_AB', 'Gloucester County zoning GIS (2016)'),
                                  ('https://services1.arcgis.com/nCm6SZaiGMuGX35l/arcgis/rest/services/Pinelands_Municipal_Zoning/FeatureServer/0/query', 'MUNICIPAL_NAME', 'ZONE_', 'NJ Pinelands Commission municipal zoning')]:
-            base = muni.replace("'", "''")
+            if 'Gloucester' in url and (lst[0][0].get('county') or '') != 'Gloucester': continue
+            base = re.sub(r'\s*\(.*\)$', '', muni).replace("'", "''")
             fs = geo(url, f"UPPER({mf}) LIKE UPPER('{base}%')", f'{mf},{fld}')
             if fs:
                 feats = [{'type': 'Feature', 'geometry': f['geometry'], 'properties': {'Zoning_Code': str(f['properties'][fld] or '').strip(), 'Overlay': 'No'}} for f in fs]
