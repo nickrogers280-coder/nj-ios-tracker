@@ -26,7 +26,7 @@ Bayonne,IL-B,matched
 Bayonne,I-H,matched
 Bayonne,BMHD,"NOT FOUND in atlas; codes=BMHO,C1,C2,CBD,HC,IH,ILA,ILB,ORS,R1,R2,R3,RM,TDD,UBD,WD,WR"
 Bayonne,IL-A,matched
-East Newark,(industrial districts),"NOT FOUND in atlas; codes=CR,GB/C,I,NB/C,R2"
+East Newark,I,matched
 Kearny,C-4,matched
 Kearny,LI,matched
 Kearny,M,matched
@@ -47,6 +47,9 @@ South Amboy,M-1,matched
 Woodbridge,M-1/SR,matched
 Woodbridge,M-2,matched
 Woodbridge,M-1,matched
+Keansburg,LI,matched
+Little Silver,B-2,matched
+Matawan,IND,matched
 Morris Township,I-21,matched
 Rockaway Township,B-2,matched
 Rockaway Township,PED,matched
@@ -83,9 +86,11 @@ Saddle Brook,EP,matched
 Bordentown Township,GC-II,matched
 Bordentown Township,REO,matched
 Delanco,*,no zoning map layer yet
+Lower Township,*,no zoning map layer yet
 Belleville,(truck terminal zones),"NOT FOUND in atlas; codes=OSPB,OSPR,SLH,SLR"
 Clayton,HIO / RIO-1 / RIO-2,matched
 Hoboken,I-1,matched
+Kingwood,BP,matched
 Edison,L-I,matched
 Edison,RRRD,matched
 Edison,R-I-1,matched
@@ -93,7 +98,11 @@ South Plainfield,M-3 / M-3A,matched
 South Plainfield,M-2,matched
 Aberdeen,MFG,matched
 Aberdeen,LI,matched
-Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=CM,CN,CPHD,CV,ML1,ML2,ML3,ML4,ML5,PA,PF,PI,PV,PW,R10,R15,R20,R40,R6,R75,RC,RC75,RH,RL,RL/AC,RM,RMF"
+Howell,SED-1,matched
+Jefferson,C-2,matched
+Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=C,GB,MC,RA,RB"
+Lakehurst,LI,matched
+Little Egg Harbor,LI,matched
 Clifton,M-2,matched
 Clifton,M-1,matched
 Oldmans,*,no zoning map layer yet
@@ -119,6 +128,7 @@ South Hackensack,C,matched
 Wood-Ridge,LIP,matched
 Mansfield,(commercial/industrial zones),"NOT FOUND in atlas; codes=A,B1,B2,I,I/PO,R1,R2,R3"
 Fairfield,L-1 / L-2 / C-3,matched
+Irvington,M-1,matched
 Woolwich,LI/O,"NOT FOUND in atlas; codes=,5A,AR1,FOC,IC,LIO,PAC,PUD,R1,R2,R3,RC1,RC2,RC3,RC4,RLM"
 Clinton Township,(commercial/industrial zones),"NOT FOUND in atlas; codes=AH1,AH2,AH3,AH4,AH5,AH6,AH7,AH8,C1,CROM,OB1,OB2,RC,ROM1,ROM2,ROM3,RR4,RR4S,SR,VR"
 West Windsor,*,no zoning map layer yet
@@ -142,6 +152,7 @@ Burlington City,*,no zoning map layer yet
 Burlington Township,*,no zoning map layer yet
 Mount Laurel,*,no zoning map layer yet
 Cherry Hill,*,no zoning map layer yet
+Livingston,CI,matched
 Readington,(all zones),"NOT FOUND in atlas; codes=AR,ARAH1,ARAH2,ARAH3,B,HR,MFAH2,MFAH3,MFAH4,MFAH5,NSRA,PND,PND/SCV,PND1,PND2,PO,R1,RO,ROM1,ROM1/WMG,ROM2,RR,SC2,SRR,VC,VH,VR,VR/SC4,VR1,VRAH1"
 Ewing,*,no zoning map layer yet
 Robbinsville,*,no zoning map layer yet
