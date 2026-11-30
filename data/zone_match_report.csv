@@ -1,5 +1,5 @@
 municipality,zone_code,result
-Closter,(industrial area),"NOT FOUND in atlas; codes=1,2,3,3A,4,4A,4B,5,5A,6,7,8"
+Closter,4,matched
 Elmwood Park,I-G,matched
 Elmwood Park,I-R,matched
 Garfield,I,"NOT FOUND in atlas; codes=B1,B2,CA,LM,P,R1,R1A,R2,R3,RDVT,RTH"
@@ -26,6 +26,7 @@ Bayonne,IL-B,matched
 Bayonne,I-H,matched
 Bayonne,BMHD,"NOT FOUND in atlas; codes=BMHO,C1,C2,CBD,HC,IH,ILA,ILB,ORS,R1,R2,R3,RM,TDD,UBD,WD,WR"
 Bayonne,IL-A,matched
+East Newark,(industrial districts),"NOT FOUND in atlas; codes=CR,GB/C,I,NB/C,R2"
 Kearny,C-4,matched
 Kearny,LI,matched
 Kearny,M,matched
@@ -84,6 +85,7 @@ Bordentown Township,REO,matched
 Delanco,*,no zoning map layer yet
 Belleville,(truck terminal zones),"NOT FOUND in atlas; codes=OSPB,OSPR,SLH,SLR"
 Clayton,HIO / RIO-1 / RIO-2,matched
+Hoboken,I-1,matched
 Edison,L-I,matched
 Edison,RRRD,matched
 Edison,R-I-1,matched
@@ -109,8 +111,10 @@ Perth Amboy,M-3,matched
 Perth Amboy,M-2,matched
 Perth Amboy,M-1,matched
 Mount Arlington,(all zones),"NOT FOUND in atlas; codes=B1,HMC,OB,OSGU,PUD,RA15,RA30,RA40,RA75,RC,RG5,RPRD,SRC,SRCB"
+Haledon,D / E,matched
 Kenilworth,(industrial zones),"NOT FOUND in atlas; codes=AC,BD,C,CE,CS,G,I,OR,P,R5,R5A,R6"
 Union Township,C/I,matched
+Hardwick,(conditional use zone),"NOT FOUND in atlas; codes=LD,P"
 South Hackensack,C,matched
 Wood-Ridge,LIP,matched
 Mansfield,(commercial/industrial zones),"NOT FOUND in atlas; codes=A,B1,B2,I,I/PO,R1,R2,R3"
@@ -128,6 +132,7 @@ Hawthorne,I-1,matched
 Raritan Borough,*,no zoning map layer yet
 Clark,CI,matched
 Clark,LCI,matched
+Garwood,LI,matched
 Alpha,I,matched
 Fair Lawn,I-1 / I-2 / I-2-ER,matched
 Hackensack,All nonresidential,"NOT FOUND in atlas; codes=B1,B2,B3,B4,HRO,M1,O,R100,R2,R2B,R3,R3A,R3B,R4,R50,R60,R75,UN"
@@ -153,6 +158,7 @@ Bernards,(all zones),"NOT FOUND in atlas; codes=DC,DCL,DCO,DG,I,I2,R1,R10A,R10B,
 Manville,(all zones),"NOT FOUND in atlas; codes=C,EDD,I,M,R(10000SF),R(5000SF),R(6000SF),R(7500SF),R(8000SF)"
 Cranford,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,DB,DC,DT,E1,IMR,NC,O1,O2,ORC,P1,R1,R2,R3,R4,R5,R6,R7,R8,RARR,RCC,RR,RSC1,RWG,VC"
 Springfield,(business zones),"NOT FOUND in atlas; codes=AH17,AH18,AH242,AH7/RCA,AHSC,GC,HC,I20,I40,MR,NC,O,OSGU,PUD,S120,S60,S75"
+Hackettstown,LM,matched
 Lopatcong,ROM,matched
 Carlstadt,LIB,matched as NJSEA
 Carlstadt,LIB,matched as NJSEA
