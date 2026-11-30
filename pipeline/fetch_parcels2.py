@@ -44,6 +44,22 @@ q = gpd.GeoDataFrame.from_features(t7, crs=4326).drop_duplicates('PAMS_PIN')
 qp = q.copy(); qp['geometry'] = q.geometry.representative_point()
 q = q[~q.index.isin(gpd.sjoin(qp, za[['geometry']], predicate='within').index)]
 q = q[~q.PAMS_PIN.isin(j.PAMS_PIN)]
+# towns whose code scan found no IOS uses: drop their unreviewed candidates / tax-class lots
+import re as _re, csv as _csv
+def _canon(s):
+    s = _re.sub(r'\s+', ' ', (s or '').lower().strip())
+    s = _re.sub(r'\btwp\b', 'township', s); s = _re.sub(r'\bboro\b', 'borough', s)
+    return s
+_SUF = r'\s(township|borough|city|town|village)$'
+def _base(s): return _re.sub(_SUF, '', _canon(s))
+NOSCAN = [(_canon(r['municipality']), (r['county'] or '').lower()) for r in _csv.DictReader(open('/mnt/project-files/zoning/nj_ios_zones.csv')) if r['ios_status'] == 'Scan found no IOS uses']
+def noscan(town, county):
+    ct, cb, co = _canon(town), _base(town), (county or '').lower()
+    for m, mc in NOSCAN:
+        if mc and co and mc != co: continue
+        if ct == m or cb == m or (not _re.search(_SUF, m) and cb == m): return True
+    return False
+q = q[~q.apply(lambda r: noscan(r.MUN_NAME, r.COUNTY), axis=1)]
 q['municipality'] = q.MUN_NAME.str.title(); q['zone_code'] = ''; q['zone_name'] = 'No zoning map available'; q['tier'] = 7
 q['ios_status'] = 'Industrial tax class (4B); zoning not yet confirmed'; q['ios_uses_found'] = ''; q['ordinance_section'] = ''; q['source_url'] = ''; q['verification'] = 'Not reviewed'; q['zone_source'] = 'Tax class 4B only (no zone GIS)'
 allp = gpd.GeoDataFrame(pd.concat([j, q], ignore_index=True), geometry='geometry', crs=4326)

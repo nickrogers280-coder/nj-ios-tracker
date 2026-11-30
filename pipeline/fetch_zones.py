@@ -55,7 +55,16 @@ for muni, lst in by_muni.items():
                 ex.append({'type': 'Feature', 'geometry': f['geometry'], 'properties': {'Zoning_Code': part.strip(), 'Overlay': 'No'}})
         feats = ex
     elif not j:
-        report.append((muni, '*', 'no zoning map layer yet')); continue
+        feats = []
+        for url, mf, fld, nm in [('https://services5.arcgis.com/ALQeR5k3182nooX1/arcgis/rest/services/Zoning_2016/FeatureServer/0/query', 'MUN', 'Zone_AB', 'Gloucester County zoning GIS (2016)'),
+                                 ('https://services1.arcgis.com/nCm6SZaiGMuGX35l/arcgis/rest/services/Pinelands_Municipal_Zoning/FeatureServer/0/query', 'MUNICIPAL_NAME', 'ZONE_', 'NJ Pinelands Commission municipal zoning')]:
+            base = muni.replace("'", "''")
+            fs = geo(url, f"UPPER({mf}) LIKE UPPER('{base}%')", f'{mf},{fld}')
+            if fs:
+                feats = [{'type': 'Feature', 'geometry': f['geometry'], 'properties': {'Zoning_Code': str(f['properties'][fld] or '').strip(), 'Overlay': 'No'}} for f in fs]
+                src_name = nm; break
+        if not feats:
+            report.append((muni, '*', 'no zoning map layer yet')); continue
     else:
         feats = geo(ATLAS, f"Jurisdiction='{j}'", 'Jurisdiction,County,Zoning_Code,Full_District_Name,Overlay')
     codes = {}
