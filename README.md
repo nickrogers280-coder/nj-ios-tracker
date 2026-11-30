@@ -1,0 +1,17 @@
+# NJ IOS Tracker
+
+Blocks and lots in New Jersey zones where industrial outdoor storage (IOS) uses are permitted by right or conditionally, under current zoning. Grandfathered (nonconforming) uses are not counted.
+
+## Contents
+- `data/nj_ios_zones.csv` — zone-by-zone review of each town's code (eCode360 etc.; N.J.A.C. 19:4 in the Meadowlands District). `ios_tier`: 1 permitted, 2 conditional, 3 unclear, 4 accessory only, 5 not permitted, 6 not reviewed.
+- `data/nj_ios_parcels.csv` — every MOD-IV block/lot whose interior point falls in a tier 1–4 zone, with acreage, tax class, ordinance citation, distance to the nearest Turnpike/Parkway/Interstate ramp, and a redevelopment-area flag.
+- `data/zone_match_report.csv` — which reviewed zones were found on a zone map and which were not.
+- `map/` — the interactive Leaflet map (open `map/index.html` through any static web server).
+- `pipeline/` — rebuild scripts, run in order: `fetch_zones.py . juris.json`, `fetch_parcels.py`, `fetch_context.py`, `build.py`, `write_xlsx.py` (needs geopandas).
+
+## Sources
+- Zone boundaries: NJTPA Zoning Atlas (July 2026) for the 13 north Jersey counties; NJSEA Meadowlands District zoning (2019); Bordentown Township and Warren County zoning GIS.
+- Parcels: NJ MOD-IV parcel composite (NJOGIS). Owner names are blank in the public file.
+- Roads and municipal boundaries: NJOGIS.
+
+Verify zoning with the municipality before relying on any lot.

@@ -1,0 +1,230 @@
+municipality,zone_code,result
+Elmwood Park,I-G,matched
+Elmwood Park,I-R,matched
+Garfield,I,"NOT FOUND in atlas; codes=B1,B2,CA,LM,P,R1,R1A,R2,R3,RDVT,RTH"
+Garfield,LM,matched
+Lodi,I-LI,matched
+Lyndhurst,M-2,matched
+Lyndhurst,M-1,matched
+Lyndhurst,C-GI,matched
+Lyndhurst,B,matched
+Florence,*,no zoning map layer yet
+Pennsauken,*,no zoning map layer yet
+Newark,I-2,matched
+Newark,PORT,matched
+Newark,EWR-S,"NOT FOUND in atlas; codes=C1,C2,C3,CEM,EWR,I1,I2,I3,INST,MX1,MX2,MX3,PARK,PORT,R1,R2,R3,R4,R5,R6,RDV/SD"
+Newark,I-1,matched
+Newark,I-3,matched
+Newark,EWR,matched
+Bayonne,IL-B,matched
+Bayonne,I-H,matched
+Bayonne,BMHD,matched
+Bayonne,IL-A,matched
+Kearny,C-4,matched
+Kearny,LI,matched
+Kearny,M,matched
+Kearny,SKI-N,matched
+Kearny,SKI-S,matched
+Secaucus,I,"NOT FOUND in atlas; codes=CZC,LI1,MZ,NJMCCP,NJMCEC,NJMCHC,NJMCHI,NJMCLDR,NJMCLIA,NJMCLIB,NJMCNC,NJMCPA,NJMCPR,NJMCPU,NJMCRA,NJMCRC,NJMCRRR,NJMCTC,NJMCWAT,RZA,RZB"
+Bethlehem,HC,matched
+Bethlehem,MFG,matched
+Hamilton Township,*,no zoning map layer yet
+Carteret,HI-B,matched
+Carteret,HI-A,matched
+Carteret,LI,matched
+Woodbridge,M-1/SR,matched
+Woodbridge,M-2,matched
+Woodbridge,M-1,matched
+Rockaway Township,B-2,matched
+Rockaway Township,PED,matched
+Wayne,I,matched
+Carneys Point,*,no zoning map layer yet
+Branchburg,(zones in LDO § 3-15 and § 3-16),"NOT FOUND in atlas; codes=AH1,AH2,CF,I1,I2,LD,LD/C,LD/C2,MDR,MH,NBH,O,OL,R/S1,R/S2,R3,RRC,U,VB,VR"
+Elizabeth,M-1,matched
+Elizabeth,M-2,matched
+Elizabeth,M-3,"NOT FOUND in atlas; codes=C1,C2,C3,C4,C5,HC,M1,M2,MRC1,MRC2,O,OC1,OC2,P,R1,R2,R3,R3A,R4,RC,T"
+Elizabeth,MRC-1,matched
+Elizabeth,C-4,matched
+Hillside,LI,matched
+Hillside,HI,matched
+Hillside,HC,matched
+Linden,HI,matched
+Linden,LI-A,matched
+Linden,LI,matched
+Roselle,I,"NOT FOUND in atlas; codes=BUSINESS/COMMERCIALZONE,CENTRALROSELLEREVITALIZATIONPLAN,COMMERCIAL/RESIDENTIALTRANSITION,COMMERCIALINDUSTRIALZONE,COMMERCIALREDEVELOPMENT,INDUSTRIALZONE,NORTHCHESTNUTSTREETREDEVELOPMENTPLAN,PROFESSIONALOFFICEZONE,PUBLICUSEZONE,RESIDENCEA,RESIDENCEB,RESIDENCEC,RESIDENCED,RESIDENCEE,RESIDENCEF,ROSELL"
+Roselle,CI,"NOT FOUND in atlas; codes=BUSINESS/COMMERCIALZONE,CENTRALROSELLEREVITALIZATIONPLAN,COMMERCIAL/RESIDENTIALTRANSITION,COMMERCIALINDUSTRIALZONE,COMMERCIALREDEVELOPMENT,INDUSTRIALZONE,NORTHCHESTNUTSTREETREDEVELOPMENTPLAN,PROFESSIONALOFFICEZONE,PUBLICUSEZONE,RESIDENCEA,RESIDENCEB,RESIDENCEC,RESIDENCED,RESIDENCEE,RESIDENCEF,ROSELL"
+Pohatcong,I,matched
+Pohatcong,Q,matched
+Mahwah,MUD-2,matched
+Saddle Brook,I,matched
+Saddle Brook,EP,matched
+Bordentown Township,GC-II,matched
+Bordentown Township,REO,matched
+Edison,L-I,matched
+Edison,RRRD,matched
+Edison,R-I-1,matched
+South Plainfield,M-3 / M-3A,matched
+South Plainfield,M-2,matched
+Oldmans,*,no zoning map layer yet
+Rahway,I-L,matched
+Rahway,B-3,matched
+Rahway,I-H,matched
+Carlstadt,HI,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
+Carlstadt,LI-I / LI-II,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
+Teterboro,LID,matched
+Perth Amboy,M-3,matched
+Perth Amboy,M-2,matched
+Perth Amboy,M-1,matched
+Kenilworth,(industrial zones),"NOT FOUND in atlas; codes=AC,BD,C,CE,CS,G,I,OR,P,R5,R5A,R6"
+South Hackensack,C,matched
+Mansfield,(commercial/industrial zones),"NOT FOUND in atlas; codes=A,B1,B2,I,I/PO,R1,R2,R3"
+Fairfield,L-1 / L-2 / C-3,matched
+Clinton Township,(commercial/industrial zones),"NOT FOUND in atlas; codes=AH1,AH2,AH3,AH4,AH5,AH6,AH7,AH8,C1,CROM,OB1,OB2,RC,ROM1,ROM2,ROM3,RR4,RR4S,SR,VR"
+Old Bridge,EDO,"NOT FOUND in atlas; codes=AF,AR,CC,CM,CR,EDO1,EDO3,ER,H,IH1,IH2,MUIH,OG,PRC,R12,R120,R15,R20,R30,R40,R5,R6,R7,R80,R9,ROUTE9MUIH,SD,TCD"
+Piscataway,LI-1 / LI-2 / LI-5 / M-1 / M-2 / M-5,matched
+East Hanover,I-1 / I-3,matched
+Hanover,(industrial zones),"NOT FOUND in atlas; codes=A,AH1,B,B10,B10W,BP2,DS,I,I2,I4,I5,IB2,IB3,IP,IP2,IR,OBDS,OBRL,OBRL3,OS,PU,R10,R10A,R15,R21,R25,R30,R40,R40N,RA,RM,RM2,RM3,RM4,RM5,RM6,RM7,TC,WC"
+Roxbury,(nonresidential zones),"NOT FOUND in atlas; codes=AH10,AH11,AH2,AH3,AH3A,AH3B,AH4,AH5,AH6,AH7,AH8,AH9,B1,B1A,B2,B3,GU,I1,I10,I3,I5,LI/OR,MFR,MMFR,OB,OR5,OS,PO/LI,PO/R,R1,R18,R2,R25,R3,R4,R5,R6,RR,RR5"
+Clark,CI,matched
+Clark,LCI,matched
+Burlington Township,*,no zoning map layer yet
+Mount Laurel,*,no zoning map layer yet
+Cherry Hill,*,no zoning map layer yet
+Readington,(all zones),"NOT FOUND in atlas; codes=AR,ARAH1,ARAH2,ARAH3,B,HR,MFAH2,MFAH3,MFAH4,MFAH5,NSRA,PND,PND/SCV,PND1,PND2,PO,R1,RO,ROM1,ROM1/WMG,ROM2,RR,SC2,SRR,VC,VH,VR,VR/SC4,VR1,VRAH1"
+Robbinsville,*,no zoning map layer yet
+Cranbury,(all zones),"NOT FOUND in atlas; codes=A100,CM,GC,HC,HM,ILI,RAH,RAR,RLD1,RLD3,RLI,RML,RMLIII,RO/LI,V/HR,VC"
+North Brunswick,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,C4,ERR,GO,I1,I2,OR,PUD,PUDII,R1,R2,R3,R4,R5,R6(PRD),R7,RM,RTD,TMU"
+Denville,(business/industrial zones),"NOT FOUND in atlas; codes=A1,AOB,ASCH,B1,B2,B2A,B3,B4,C,ELRA,HW,I1,I2,OB1,OB3,OB4,PARC,POS,R1,R1A,R1B,R2,R2A,R3,R4,RC,T1,T4,T5,T6,T7"
+Little Falls,I,matched
+Totowa,I-1 / I-2 / I-3,matched
+Woodland Park,(all),"NOT FOUND in atlas; codes=AIR,CBD,HO,MO,MXD,NC,OSR,RA,RB,RC,RD,RE,RF,RG,RGC,RH,RM,SCRD"
+Cranford,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,DB,DC,DT,E1,IMR,NC,O1,O2,ORC,P1,R1,R2,R3,R4,R5,R6,R7,R8,RARR,RCC,RR,RSC1,RWG,VC"
+Springfield,(business zones),"NOT FOUND in atlas; codes=AH17,AH18,AH242,AH7/RCA,AHSC,GC,HC,I20,I40,MR,NC,O,OSGU,PUD,S120,S60,S75"
+Lopatcong,ROM,matched
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIB,matched as NJSEA
+Carlstadt,LIA,matched as NJSEA
+Carlstadt,LIA,matched as NJSEA
+Carlstadt,LIA,matched as NJSEA
+Carlstadt,LIA,matched as NJSEA
+Carlstadt,LIA,matched as NJSEA
+Carlstadt,LIA,matched as NJSEA
+Carlstadt,LIA,matched as NJSEA
+Carlstadt,LIA,matched as NJSEA
+Carlstadt,LIA,matched as NJSEA
+East Rutherford,LIA,matched as NJSEA
+East Rutherford,LIA,matched as NJSEA
+East Rutherford,LIA,matched as NJSEA
+East Rutherford,LIA,matched as NJSEA
+East Rutherford,LIA,matched as NJSEA
+East Rutherford,LIA,matched as NJSEA
+Kearny,IB,matched as NJSEA
+Kearny,IB,matched as NJSEA
+Kearny,IA,matched as NJSEA
+Kearny,IA,matched as NJSEA
+Kearny,IA,matched as NJSEA
+Kearny,IA,matched as NJSEA
+Kearny,IA,matched as NJSEA
+Kearny,IA,matched as NJSEA
+Kearny,IA,matched as NJSEA
+Kearny,IA,matched as NJSEA
+Kearny,IB,matched as NJSEA
+Kearny,IB,matched as NJSEA
+Kearny,IB,matched as NJSEA
+Kearny,IB,matched as NJSEA
+Kearny,IB,matched as NJSEA
+Kearny,IB,matched as NJSEA
+Little Ferry,LIB,matched as NJSEA
+Little Ferry,LIB,matched as NJSEA
+Little Ferry,LIB,matched as NJSEA
+Little Ferry,LIB,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Arlington,PU,matched as NJSEA
+North Bergen,PU,matched as NJSEA
+North Bergen,IB,matched as NJSEA
+North Bergen,LIA,matched as NJSEA
+North Bergen,LIA,matched as NJSEA
+North Bergen,LIA,matched as NJSEA
+North Bergen,LIA,matched as NJSEA
+North Bergen,LIA,matched as NJSEA
+North Bergen,LIA,matched as NJSEA
+North Bergen,LIA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,IA,matched as NJSEA
+North Bergen,HI,matched as NJSEA
+North Bergen,HI,matched as NJSEA
+North Bergen,HI,matched as NJSEA
+North Bergen,HI,matched as NJSEA
+North Bergen,HI,matched as NJSEA
+North Bergen,LIA,matched as NJSEA
+Ridgefield,IB,matched as NJSEA
+Ridgefield,PU,matched as NJSEA
+Ridgefield,IB,matched as NJSEA
+Ridgefield,LIB,matched as NJSEA
+Ridgefield,LIB,matched as NJSEA
+Ridgefield,LIB,matched as NJSEA
+Ridgefield,PU,matched as NJSEA
+Ridgefield,HI,matched as NJSEA
+Ridgefield,HI,matched as NJSEA
+Rutherford,LIA,matched as NJSEA
+Rutherford,LIA,matched as NJSEA
+Rutherford,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,LIA,matched as NJSEA
+Secaucus,PU,matched as NJSEA
+Secaucus,HI,matched as NJSEA
+Secaucus,HI,matched as NJSEA
+Secaucus,HI,matched as NJSEA
+Secaucus,LIB,matched as NJSEA
+Secaucus,LIB,matched as NJSEA
+Secaucus,LIB,matched as NJSEA
+Secaucus,LIB,matched as NJSEA
+Secaucus,LIB,matched as NJSEA
+Secaucus,LIB,matched as NJSEA
