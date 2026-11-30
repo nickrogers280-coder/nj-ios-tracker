@@ -43,8 +43,10 @@ Carteret,HI-B,matched
 Carteret,HI-A,matched
 Carteret,LI,matched
 Middlesex Borough,*,no zoning map layer yet
+New Brunswick,I-2,matched
 South Amboy,M-2,matched
 South Amboy,M-1,matched
+South Brunswick,I-2,matched
 Woodbridge,M-1/SR,matched
 Woodbridge,M-2,matched
 Woodbridge,M-1,matched
@@ -105,7 +107,7 @@ Aberdeen,LI,matched
 Howell,SED-1,matched
 "Ocean Township (county unverified, code OC4082)",*,no zoning map layer yet
 Jefferson,C-2,matched
-Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=CM,CN,CPHD,CV,ML1,ML2,ML3,ML4,ML5,PA,PF,PI,PV,PW,R10,R15,R20,R40,R6,R75,RC,RC75,RH,RL,RL/AC,RM,RMF"
+Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=C,GB,MC,RA,RB"
 Lakehurst,LI,matched
 Little Egg Harbor,LI,matched
 Clifton,M-2,matched
@@ -140,6 +142,8 @@ West Windsor,*,no zoning map layer yet
 Dunellen,I,matched
 Old Bridge,EDO,"NOT FOUND in atlas; codes=AF,AR,CC,CM,CR,EDO1,EDO3,ER,H,IH1,IH2,MUIH,OG,PRC,R12,R120,R15,R20,R30,R40,R5,R6,R7,R80,R9,ROUTE9MUIH,SD,TCD"
 Piscataway,LI-1 / LI-2 / LI-5 / M-1 / M-2 / M-5,matched
+Sayreville,I,matched
+Sayreville,SED,matched
 East Hanover,I-1 / I-3,matched
 Hanover,(industrial zones),"NOT FOUND in atlas; codes=A,AH1,B,B10,B10W,BP2,DS,I,I2,I4,I5,IB2,IB3,IP,IP2,IR,OBDS,OBRL,OBRL3,OS,PU,R10,R10A,R15,R21,R25,R30,R40,R40N,RA,RM,RM2,RM3,RM4,RM5,RM6,RM7,TC,WC"
 Roxbury,(nonresidential zones),"NOT FOUND in atlas; codes=AH10,AH11,AH2,AH3,AH3A,AH3B,AH4,AH5,AH6,AH7,AH8,AH9,B1,B1A,B2,B3,GU,I1,I10,I3,I5,LI/OR,MFR,MMFR,OB,OR5,OS,PO/LI,PO/R,R1,R18,R2,R25,R3,R4,R5,R6,RR,RR5"
@@ -160,6 +164,7 @@ Burlington Township,*,no zoning map layer yet
 Mount Laurel,*,no zoning map layer yet
 Cherry Hill,*,no zoning map layer yet
 Livingston,CI,matched
+West Caldwell,(all zones),"NOT FOUND in atlas; codes=B1,B2,B3,M1,M2,OP,OS,R2,R3,R3A,R4"
 Readington,(all zones),"NOT FOUND in atlas; codes=AR,ARAH1,ARAH2,ARAH3,B,HR,MFAH2,MFAH3,MFAH4,MFAH5,NSRA,PND,PND/SCV,PND1,PND2,PO,R1,RO,ROM1,ROM1/WMG,ROM2,RR,SC2,SRR,VC,VH,VR,VR/SC4,VR1,VRAH1"
 Ewing,*,no zoning map layer yet
 Robbinsville,*,no zoning map layer yet
@@ -172,10 +177,11 @@ Montville,(all zones),"NOT FOUND in atlas; codes=AH1,AH2,AH4,AHR1,AHR2,B1,B2,B3,
 Little Falls,I,"NOT FOUND in atlas; codes=B1,B2,B3,B4,LI,LICU,MDR,PI,R1A,R1B,R1C,R2,TVCBD,TVMD,TVR2"
 Totowa,I-1 / I-2 / I-3,matched
 Woodland Park,(all),"NOT FOUND in atlas; codes=AIR,CBD,HO,MO,MXD,NC,OSR,RA,RB,RC,RD,RE,RF,RG,RGC,RH,RM,SCRD"
-Bernards,(all zones),"NOT FOUND in atlas; codes=B1,B2,B3,B4,B5,E1,E2,E3,E4,E5,M1,P1,P2,P3,P4,P5,PUD5,R1,R2,R3,R4,R5,R6,R7,RC1,RC2,RC3,RC4,SH1,SH2,SH3"
+Bernards,(all zones),"NOT FOUND in atlas; codes=DC,DCL,DCO,DG,I,I2,R1,R10A,R10B,R110,R1A,R2,R3,R4,R5,R8"
 Manville,(all zones),"NOT FOUND in atlas; codes=C,EDD,I,M,R(10000SF),R(5000SF),R(6000SF),R(7500SF),R(8000SF)"
 Cranford,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,DB,DC,DT,E1,IMR,NC,O1,O2,ORC,P1,R1,R2,R3,R4,R5,R6,R7,R8,RARR,RCC,RR,RSC1,RWG,VC"
 Springfield,(business zones),"NOT FOUND in atlas; codes=AH17,AH18,AH242,AH7/RCA,AHSC,GC,HC,I20,I40,MR,NC,O,OSGU,PUD,S120,S60,S75"
+Westfield,C,matched
 Hackettstown,LM,matched
 Lopatcong,ROM,matched
 Carlstadt,LIB,matched as NJSEA
