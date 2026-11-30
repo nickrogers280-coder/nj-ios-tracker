@@ -51,6 +51,7 @@ Woodbridge,M-1,matched
 Keansburg,LI,matched
 Little Silver,B-2,matched
 Matawan,IND,matched
+Red Bank,I,matched
 "Ocean Township (county unverified, code OC2941)",*,no zoning map layer yet
 Morris Township,I-21,matched
 Rockaway Township,B-2,matched
@@ -148,6 +149,7 @@ Ogdensburg,I/C,"NOT FOUND in atlas; codes=BC,C/R,I/C,LI/C,PC,R10,R100,R15,R30,R4
 Clark,CI,matched
 Clark,LCI,matched
 Garwood,LI,matched
+Scotch Plains,M-1,matched
 Alpha,I,matched
 Fair Lawn,I-1 / I-2 / I-2-ER,matched
 Hackensack,All nonresidential,"NOT FOUND in atlas; codes=B1,B2,B3,B4,HRO,M1,O,R100,R2,R2B,R3,R3A,R3B,R4,R50,R60,R75,UN"
@@ -170,7 +172,7 @@ Montville,(all zones),"NOT FOUND in atlas; codes=AH1,AH2,AH4,AHR1,AHR2,B1,B2,B3,
 Little Falls,I,"NOT FOUND in atlas; codes=B1,B2,B3,B4,LI,LICU,MDR,PI,R1A,R1B,R1C,R2,TVCBD,TVMD,TVR2"
 Totowa,I-1 / I-2 / I-3,matched
 Woodland Park,(all),"NOT FOUND in atlas; codes=AIR,CBD,HO,MO,MXD,NC,OSR,RA,RB,RC,RD,RE,RF,RG,RGC,RH,RM,SCRD"
-Bernards,(all zones),"NOT FOUND in atlas; codes=DC,DCL,DCO,DG,I,I2,R1,R10A,R10B,R110,R1A,R2,R3,R4,R5,R8"
+Bernards,(all zones),"NOT FOUND in atlas; codes=B1,B2,B3,B4,B5,E1,E2,E3,E4,E5,M1,P1,P2,P3,P4,P5,PUD5,R1,R2,R3,R4,R5,R6,R7,RC1,RC2,RC3,RC4,SH1,SH2,SH3"
 Manville,(all zones),"NOT FOUND in atlas; codes=C,EDD,I,M,R(10000SF),R(5000SF),R(6000SF),R(7500SF),R(8000SF)"
 Cranford,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,DB,DC,DT,E1,IMR,NC,O1,O2,ORC,P1,R1,R2,R3,R4,R5,R6,R7,R8,RARR,RCC,RR,RSC1,RWG,VC"
 Springfield,(business zones),"NOT FOUND in atlas; codes=AH17,AH18,AH242,AH7/RCA,AHSC,GC,HC,I20,I40,MR,NC,O,OSGU,PUD,S120,S60,S75"
