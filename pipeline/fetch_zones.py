@@ -33,7 +33,7 @@ def jname(m):
     c = [k for k in juris if k.lower().startswith(m.lower()) and k.lower() != 'little ferry']
     return c[0] if c else None
 
-ALIAS = {('Bayonne','BMHD'):'BMHO', ('Teterboro','LID'):'I', ('Little Falls','I'):'LI'}
+ALIAS = {}  # only codes confirmed by the zoning review (zoning_atlas_code) are used
 recs, report = [], []
 by_muni = {}
 for r in rows:

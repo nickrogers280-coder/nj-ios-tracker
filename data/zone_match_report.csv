@@ -19,7 +19,7 @@ Newark,I-3,matched
 Newark,EWR,matched
 Bayonne,IL-B,matched
 Bayonne,I-H,matched
-Bayonne,BMHD,matched
+Bayonne,BMHD,"NOT FOUND in atlas; codes=BMHO,C1,C2,CBD,HC,IH,ILA,ILB,ORS,R1,R2,R3,RM,TDD,UBD,WD,WR"
 Bayonne,IL-A,matched
 Kearny,C-4,matched
 Kearny,LI,matched
@@ -82,7 +82,7 @@ Rahway,B-3,matched
 Rahway,I-H,matched
 Carlstadt,HI,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
 Carlstadt,LI-I / LI-II,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
-Teterboro,LID,matched
+Teterboro,LID,"NOT FOUND in atlas; codes=A,I,RA,RA1,RA2"
 Perth Amboy,M-3,matched
 Perth Amboy,M-2,matched
 Perth Amboy,M-1,matched
@@ -112,7 +112,7 @@ Cranbury,(all zones),"NOT FOUND in atlas; codes=A100,CM,GC,HC,HM,ILI,RAH,RAR,RLD
 Metuchen,LI,matched
 North Brunswick,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,C4,ERR,GO,I1,I2,OR,PUD,PUDII,R1,R2,R3,R4,R5,R6(PRD),R7,RM,RTD,TMU"
 Denville,(business/industrial zones),"NOT FOUND in atlas; codes=A1,AOB,ASCH,B1,B2,B2A,B3,B4,C,ELRA,HW,I1,I2,OB1,OB3,OB4,PARC,POS,R1,R1A,R1B,R2,R2A,R3,R4,RC,T1,T4,T5,T6,T7"
-Little Falls,I,matched
+Little Falls,I,"NOT FOUND in atlas; codes=B1,B2,B3,B4,LI,LICU,MDR,PI,R1A,R1B,R1C,R2,TVCBD,TVMD,TVR2"
 Totowa,I-1 / I-2 / I-3,matched
 Woodland Park,(all),"NOT FOUND in atlas; codes=AIR,CBD,HO,MO,MXD,NC,OSR,RA,RB,RC,RD,RE,RF,RG,RGC,RH,RM,SCRD"
 Cranford,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,DB,DC,DT,E1,IMR,NC,O1,O2,ORC,P1,R1,R2,R3,R4,R5,R6,R7,R8,RARR,RCC,RR,RSC1,RWG,VC"
