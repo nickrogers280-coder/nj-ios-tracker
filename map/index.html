@@ -718,6 +718,14 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .pp .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;color:#fff}
 .pp .uses{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;max-height:110px;overflow:auto}
 .pp a{color:var(--accent)}
+.pp .ucl{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.pp .ucl h4{font-size:12px;margin:0 0 4px;font-weight:600}
+.pp .ur{display:grid;grid-template-columns:92px 1fr;gap:6px;align-items:center;font-size:12px;padding:1px 0}
+.pp .ub{display:inline-block;text-align:center;border-radius:3px;font-size:10.5px;font-weight:600;color:#fff;padding:1px 0}
+.pp .ur.x span:last-child{color:var(--muted);text-decoration:line-through}
+.pp .nn{font-size:11.5px;color:var(--muted);margin-top:4px}
+.pp details{font-size:12px;margin-top:6px}.pp summary{cursor:pointer;color:var(--accent)}
+.pp details .uses{max-height:150px;border-top:0;padding-top:4px}
 .legend{background:var(--panel);color:var(--ink);padding:8px 10px;border-radius:6px;border:1px solid var(--line);font-size:12px;line-height:1.6}
 .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
 .leaflet-bar a{background:var(--panel);color:var(--ink);border-bottom-color:var(--line)}
@@ -762,6 +770,9 @@ body{margin:0}
       <div><div class="lbl">Min acres</div><input type="number" id="minac" min="0" step="0.5" value="1"></div>
       <div><div class="lbl">Interchange ≤ <span id="dlab">5</span> mi</div><input type="range" id="maxd" min="0.5" max="5" step="0.5" value="5"></div>
     </div>
+    <div><div class="lbl">Use needed</div><select id="need" style="width:100%"><option value="">Any use</option></select>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" id="needc" checked>Include conditional uses</label>
+      <div class="sub" id="needn" hidden>Only reviewed zones that allow this use are shown.</div></div>
     <label class="chk"><input type="checkbox" id="hideres" checked>Hide lots used as homes, schools, churches, cemeteries</label>
     <label class="chk"><input type="checkbox" id="hiderd">Hide lots in redevelopment areas</label>
     <label class="chk"><input type="checkbox" id="showz" checked>Show zone outlines</label>
@@ -791,6 +802,19 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function centroid(g){const b=L.geoJSON(g).getBounds().getCenter();return b}
 function money(v){return v==null||v===''||isNaN(+v)?'–':'$'+Math.round(+v).toLocaleString()}
 function ddate(v){if(v==null||v==='')return '';const t=String(Math.round(+v)).padStart(6,'0');if(t==='000000'||t.length!==6)return '';const y=+t.slice(0,2);return (y>30?'19':'20')+t.slice(0,2)+'-'+t.slice(2,4)+'-'+t.slice(4,6)}
+const UC=['Truck / trailer parking','Truck terminal, freight, intermodal','Container storage','Vehicle storage, impound, towing','Contractor / utility yard','Equipment storage or rental','Building materials, lumber, bulk','Recycling, salvage, scrap','Fuel, coal, chemicals, port cargo','Outdoor storage yard (principal use)','Accessory outdoor storage'];
+const US={P:['By right','#2b8a3e'],C:['Conditional','#d9480f'],A:['Accessory only','#1971c2'],U:['Unconfirmed','#6c757d'],X:['Prohibited','#c92a2a']};
+function uses(z,t){
+  const src=z.src?`<a href="${esc(z.src)}" target="_blank" rel="noopener">Read ${esc(z.os||'the zoning code')} ↗</a>`:(z.os?esc(z.os):'');
+  if(!z.uc) return `<div class="ucl"><h4>Outdoor storage uses in this zone</h4><div class="nn">${t===7?'This town has no zoning map yet, so the zone is not confirmed.':'This zone\'s use list has not been reviewed yet.'}</div>${src?'<div style="margin-top:4px">'+src+'</div>':''}</div>`;
+  const it=[...z.uc].map((s,i)=>({s,i})), rk='PCAUX';
+  const shown=it.filter(o=>o.s!=='-').sort((a,b)=>rk.indexOf(a.s)-rk.indexOf(b.s)||a.i-b.i), none=it.filter(o=>o.s==='-').map(o=>UC[o.i]);
+  const rows=shown.map(o=>`<div class="ur${o.s==='X'?' x':''}"><span class="ub" style="background:${US[o.s][1]}">${US[o.s][0]}</span><span>${UC[o.i]}</span></div>`).join('');
+  return `<div class="ucl"><h4>Outdoor storage uses in this zone</h4>${rows||'<div class="nn">No IOS-type use is named for this zone.</div>'}
+  ${none.length?`<div class="nn">Not named in the code: ${none.join(' · ')}.</div>`:''}
+  <details><summary>What the code says</summary><div class="uses">${esc(z.u)}${z.nt?'<br><br><i>Review note:</i> '+esc(z.nt):''}</div></details>
+  <div class="nn">${src?src+' · ':''}Grandfathered uses not counted. Confirm with the town.</div></div>`;
+}
 function popup(f){
   const p=f.properties,z=P.zones[p.k],c=centroid(f.geometry);
   const g='https://www.google.com/maps/search/?api=1&query='+c.lat.toFixed(6)+','+c.lng.toFixed(6);
@@ -810,18 +834,18 @@ function popup(f){
   <dt>Zone</dt><dd>${esc(z.z)} ${esc(z.zn)}</dd><dt>Ordinance</dt><dd>${z.src?`<a href="${esc(z.src)}" target="_blank" rel="noopener">${esc(z.os||'Code')}</a>`:esc(z.os)}</dd>
   <dt>Interchange</dt><dd>${p.dh!=null?p.dh+' mi':'–'}${p.nh?' · '+esc(p.nh):''}</dd><dt>Checked</dt><dd>${esc(z.v)}</dd>${p.rd?`<dt>Redevelopment</dt><dd>${esc(p.rd)} (plan may override zone)</dd>`:''}</dl>
   ${p.f?`<div class="bl" style="color:var(--t1)">${esc(p.f)}</div>`:''}
-  <div class="uses">${esc(z.u)}</div>
+  ${uses(z,p.t)}
   <div style="margin-top:8px"><a href="${g}" target="_blank" rel="noopener">Open aerial in Google Maps ↗</a></div></div>`;
 }
 function filt(){
-  const tiers=[1,2,3,4,6,7].filter(t=>$('t'+t).checked), co=$('county').value, tw=$('town').value, mi=+$('minac').value||0, md=+$('maxd').value, hr=$('hideres').checked, hd=$('hiderd').checked;
-  return f=>{const p=f.properties;return tiers.includes(p.t)&&(!co||p.c===co)&&(!tw||P.zones[p.k].m===tw)&&((p.ac??0)>=mi)&&(md>=5||(p.dh!=null&&p.dh<=md))&&!(hr&&p.f)&&!(hd&&p.rd)};
+  const tiers=[1,2,3,4,6,7].filter(t=>$('t'+t).checked), co=$('county').value, tw=$('town').value, mi=+$('minac').value||0, md=+$('maxd').value, hr=$('hideres').checked, hd=$('hiderd').checked, nd=$('need').value, nc=$('needc').checked;
+  return f=>{const p=f.properties;return tiers.includes(p.t)&&(!co||p.c===co)&&(!tw||P.zones[p.k].m===tw)&&((p.ac??0)>=mi)&&(md>=5||(p.dh!=null&&p.dh<=md))&&!(hr&&p.f)&&!(hd&&p.rd)&&(nd===''||(s=>s==='P'||(nc&&s==='C'))((P.zones[p.k].uc||'')[+nd]))};
 }
 function draw(){
   $('dlab').textContent=+$('maxd').value>=5?'any':$('maxd').value;
   if(parcelLayer) map.removeLayer(parcelLayer);
   const ok=filt(); const fs=P.features.filter(ok);
-  parcelLayer=L.geoJSON({type:'FeatureCollection',features:fs},{renderer:R,style:f=>({color:tc(f.properties.t),weight:.8,fillColor:tc(f.properties.t),fillOpacity:.6,opacity:1}),onEachFeature:(f,l)=>l.bindPopup(()=>popup(f),{maxWidth:330})}).addTo(map);
+  parcelLayer=L.geoJSON({type:'FeatureCollection',features:fs},{renderer:R,style:f=>({color:tc(f.properties.t),weight:.8,fillColor:tc(f.properties.t),fillOpacity:.6,opacity:1}),onEachFeature:(f,l)=>l.bindPopup(()=>popup(f),{maxWidth:330,maxHeight:520})}).addTo(map);
   if(zoneLayer){ $('showz').checked?zoneLayer.addTo(map):map.removeLayer(zoneLayer); zoneLayer.setStyle(zs); parcelLayer.bringToFront(); }
   const towns=new Set(fs.map(f=>P.zones[f.properties.k].m));
   $('sN').textContent=fs.length.toLocaleString(); $('sA').textContent=Math.round(fs.reduce((a,f)=>a+(f.properties.ac||0),0)).toLocaleString(); $('sT').textContent=towns.size;
@@ -855,7 +879,9 @@ Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/mu
   const fillTowns=()=>{const co=$('county').value;const ts=[...new Set(P.features.filter(f=>!co||f.properties.c===co).map(f=>P.zones[f.properties.k].m))].sort();$('town').innerHTML='<option value="">All towns</option>';ts.forEach(t=>$('town').add(new Option(t,t)))};
   fillTowns(); $('county').onchange=()=>{ensure().then(()=>{fillTowns();draw();zoomTo()})}; $('town').onchange=()=>{draw();zoomTo()};
   ['t6','t7'].forEach(id=>$(id).addEventListener('input',()=>ensure().then(n=>n&&(fillTowns(),draw()))));
-  ['t1','t2','t3','t4','t6','t7','minac','maxd','hideres','hiderd','showz'].forEach(id=>$(id).addEventListener('input',draw));
+  UC.forEach((u,i)=>$('need').add(new Option(u,i)));
+  $('need').addEventListener('input',()=>{$('needn').hidden=$('need').value==='';});
+  ['t1','t2','t3','t4','t6','t7','minac','maxd','hideres','hiderd','showz','need','needc'].forEach(id=>$(id).addEventListener('input',draw));
   const lg=L.control({position:'bottomright'}); lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=`<div><i style="background:var(--hwy);height:4px"></i>Turnpike, Parkway, Interstate</div><div><i style="background:var(--us)"></i>US highway</div><div><i style="border-top:1px dashed var(--muted);height:0"></i>Reviewed zone, IOS not permitted</div>`;return d}; lg.addTo(map);
   draw(); $('loading').hidden=true;
   map.on('moveend',()=>{list();ensure().then(n=>{if(n){fillTowns();draw()}})});
