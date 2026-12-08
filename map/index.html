@@ -778,7 +778,7 @@ body{margin:0}
     <label class="chk"><input type="checkbox" id="showz" checked>Show zone outlines</label>
   </div>
   <div class="list" id="list"><div class="lh">Largest parcels in view</div></div>
-  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owners come from county tax records for the top targets so far. Building square footage only shows where the tax record lists it. Satellite imagery by default; switch to the street map at top right. Verify zoning with the town before relying on it.</div>
+  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owners come from county tax records for the top targets so far; LLC principals come from deeds, mortgages and easements at the county clerk. Building square footage only shows where the tax record lists it. Satellite imagery by default; switch to the street map at top right. Verify zoning with the town before relying on it.</div>
 </aside>
 <div style="position:relative;min-height:0"><div id="map"></div><div class="loading" id="loading">Loading parcels…</div></div>
 </div>
@@ -820,7 +820,10 @@ function popup(f){
   const g='https://www.google.com/maps/search/?api=1&query='+c.lat.toFixed(6)+','+c.lng.toFixed(6);
   return `<div class="pp"><span class="pill" style="background:${tc(p.t)}">${esc(TL[p.t])}</span>
   <h3>${esc(p.a||'No address on record')}</h3><div class="bl">${esc(z.m)} · Block ${esc(p.b)} Lot ${esc(p.l)}${p.q?' Q '+esc(p.q):''}</div>
-  <dl><dt>Owner</dt><dd>${p.o?esc(p.o)+(p.ot?` <span class="bl">(${esc(p.ot)})</span>`:''):'<span class="bl">Not pulled yet (top targets only so far)</span>'}</dd>
+  <dl><dt>Owner</dt><dd>${p.o?esc(p.o)+(p.ot?` <span class="bl">(${esc(p.ot)})</span>`:''):'<span class="bl">Not pulled yet (top targets first: tier 1/2, 1+ ac, vacant/commercial/industrial)</span>'}</dd>
+  ${p.ma?`<dt>Mailing</dt><dd>${esc(p.ma)}</dd>`:''}
+  ${p.pr?`<dt>People on record</dt><dd>${esc(p.pr)}${p.pt?` <span class="bl">(${esc(p.pt)})</span>`:''}${p.ps?`<div class="bl">${esc(p.ps)}</div>`:''}</dd>`:''}
+  ${p.af?`<dt>Affiliated</dt><dd>${esc(p.af)}${p.ab?` <span class="bl">(${esc(p.ab)})</span>`:''}</dd>`:''}
   <dt>Lot size</dt><dd>${p.ac!=null?p.ac.toLocaleString()+' ac · '+Math.round(p.ac*43560).toLocaleString()+' sf':'–'}</dd>
   <dt>Building</dt><dd>${p.sf?p.sf.toLocaleString()+' sf · ':''}${esc(p.bd||'None listed')}${p.yr?' · built '+p.yr:''}</dd>
   ${p.fn?`<dt>Facility</dt><dd>${esc(p.fn)}</dd>`:''}
