@@ -1,6 +1,8 @@
 municipality,zone_code,result
 Hammonton,IP,"NOT FOUND in atlas; codes=AP,AP/CLI,DT1,DT2,DT3,DT4,FA,GA/WHP,GW1,GW2,GW3,HB,IDZ,LRA,M1,M2,M2A,PA,R1,R2,R3,R3A,REC,RR,SAP,WHP"
 Closter,4,matched
+Closter,5,matched
+Closter,5A,matched
 Dumont,LI,matched
 Elmwood Park,I-G,matched
 Elmwood Park,I-R,matched
@@ -22,6 +24,8 @@ Mahwah,IP120,matched
 Mahwah,B12,matched
 Mahwah,ORP200 / OP200 / B10 / LOD,matched
 Oakland,I-1,matched
+Oakland,I-2,"NOT FOUND in atlas; codes=AH,B2,B3,C,CBDI,CBDII,CO,I1,I3,IP,PO,RA1,RA1A,RA2,RA2AH,RA3,RA4,RAC,RAMD,RPP"
+Oakland,I-3,matched
 Oakland,I-P,matched
 Delran,*,no zoning map layer yet
 Florence,*,no zoning map layer yet
@@ -75,7 +79,7 @@ Washington (Gloucester),PI,matched
 Washington (Gloucester),CI,matched
 West Deptford,M-1,matched
 West Deptford,M-2,matched
-Woodbury,I,"NOT FOUND in atlas; codes=C1,C2,CC,HC,IND,LI,MH,PA,R,R100,R15,R35,R60,R90,RM"
+Woodbury,I,matched
 Bayonne,I-H,matched
 Bayonne,IL-B,matched
 Bayonne,BMHD,"NOT FOUND in atlas; codes=BMHO,C1,C2,CBD,HC,IH,ILA,ILB,ORS,R1,R2,R3,RM,TDD,UBD,WD,WR"
@@ -179,6 +183,9 @@ Bridgewater,M-2,matched
 Bridgewater,M-3,matched
 Hillsborough,I-1 / I-2 / I-3,"NOT FOUND in atlas; codes=CDZ,GI"
 Hillsborough,GI,matched
+Somerville,I-1,matched
+Somerville,I-2,matched
+Somerville,(highway business zones),"NOT FOUND in atlas; codes=B1,B2,B3,B4,B5,B6,CG,G,H,I1,I2,POR,R1,R2,R3,SC"
 Franklin Borough,I,matched
 Franklin Borough,HC-1,matched
 Elizabeth,M-1,matched
@@ -193,8 +200,8 @@ Kenilworth,I,matched
 Linden,HI,matched
 Linden,LI,matched
 Linden,LI-A,matched
-Roselle,I,"NOT FOUND in atlas; codes=BUSINESS/COMMERCIALZONE,CENTRALROSELLEREVITALIZATIONPLAN,COMMERCIAL/RESIDENTIALTRANSITION,COMMERCIALINDUSTRIALZONE,COMMERCIALREDEVELOPMENT,INDUSTRIALZONE,NORTHCHESTNUTSTREETREDEVELOPMENTPLAN,PROFESSIONALOFFICEZONE,PUBLICUSEZONE,RESIDENCEA,RESIDENCEB,RESIDENCEC,RESIDENCED,RESIDENCEE,RESIDENCEF,ROSELL"
-Roselle,CI,"NOT FOUND in atlas; codes=BUSINESS/COMMERCIALZONE,CENTRALROSELLEREVITALIZATIONPLAN,COMMERCIAL/RESIDENTIALTRANSITION,COMMERCIALINDUSTRIALZONE,COMMERCIALREDEVELOPMENT,INDUSTRIALZONE,NORTHCHESTNUTSTREETREDEVELOPMENTPLAN,PROFESSIONALOFFICEZONE,PUBLICUSEZONE,RESIDENCEA,RESIDENCEB,RESIDENCEC,RESIDENCED,RESIDENCEE,RESIDENCEF,ROSELL"
+Roselle,I,matched
+Roselle,CI,matched
 Union Township,C/I,matched
 Oxford Township,LI,matched
 Phillipsburg,*,no zoning map layer yet
@@ -246,24 +253,25 @@ Washington (Morris),C-2,matched
 Washington (Morris),OR/I,matched
 Wharton,MB,matched
 Wharton,I-1 / I-2 / I-3,matched
-Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=C,GB,MC,RA,RB"
+Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=CM,CN,CPHD,CV,ML1,ML2,ML3,ML4,ML5,PA,PF,PI,PV,PW,R10,R15,R20,R40,R6,R75,RC,RC75,RH,RL,RL/AC,RM,RMF"
 Lakehurst,LI,matched
 Little Egg Harbor,LI,matched
 Clifton,M-2,matched
 Clifton,M-1,matched
 Clifton,M-3,matched
 Oldmans,*,no zoning map layer yet
-Somerville,(highway business zones),"NOT FOUND in atlas; codes=B1,B2,B3,B4,B5,B6,CG,G,H,I1,I2,POR,R1,R2,R3,SC"
 Berkeley Heights,LI,matched
 Rahway,B-3,matched
 Rahway,I-L,matched
 Rahway,I-H,matched
 Washington Township (Warren),HC / GC,NOT FOUND in atlas; codes=
 Carlstadt,HI,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
+Carlstadt,LI,matched
 Carlstadt,LI-I / LI-II,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
 East Rutherford,I,matched
 Teterboro,LID,matched
 Wyckoff,L-1,matched
+Wyckoff,L-2,matched
 Audubon,*,no zoning map layer yet
 East Greenwich,I,matched
 South Harrison,LI,matched
@@ -324,6 +332,8 @@ Hanover,I-B2,matched
 Hanover,I-B3,matched
 Lincoln Park,Airport Safety Area,"NOT FOUND in atlas; codes=AI,B1,B2,B3,CR,CRPWS,GAR,I,LB,O/R,PI,PRDII,R10,R15,R20,R20/PRDI,R40,TH/ACHS,THMF/SAI,THMF/SAII,THS,TI"
 Lincoln Park,(industrial zones),"NOT FOUND in atlas; codes=AI,B1,B2,B3,CR,CRPWS,GAR,I,LB,O/R,PI,PRDII,R10,R15,R20,R20/PRDI,R40,TH/ACHS,THMF/SAI,THMF/SAII,THS,TI"
+Lincoln Park,I,matched
+Lincoln Park,TI,matched
 Mount Arlington,B-1,matched
 Mount Arlington,OB,matched
 Hawthorne,I-1,matched
@@ -358,6 +368,8 @@ Livingston,CI,matched
 Livingston,I,matched
 Harrison (Gloucester),C-55,matched
 Readington,(all zones),"NOT FOUND in atlas; codes=AR,ARAH1,ARAH2,ARAH3,B,HR,MFAH2,MFAH3,MFAH4,MFAH5,NSRA,PND,PND/SCV,PND1,PND2,PO,R1,RO,ROM1,ROM1/WMG,ROM2,RR,SC2,SRR,VC,VH,VR,VR/SC4,VR1,VRAH1"
+Readington,ROM-1,matched
+Readington,ROM-2,matched
 Ewing,*,no zoning map layer yet
 Robbinsville,*,no zoning map layer yet
 Metuchen,LI,matched
@@ -381,6 +393,7 @@ Woodland Park,(all),"NOT FOUND in atlas; codes=AIR,CBD,HO,MO,MXD,NC,OSR,RA,RB,RC
 Bedminster,(all zones),"NOT FOUND in atlas; codes=MF,OP,OR,ORV,P,PRD,PUD,R1,R1/2,R10,R2,R3,SCH,SFC,SFCRD,VN,VN2,VN3,VR100,VR80"
 Bernards,(all zones),"NOT FOUND in atlas; codes=DC,DCL,DCO,DG,I,I2,R1,R10A,R10B,R110,R1A,R2,R3,R4,R5,R8"
 Bernardsville,(all zones),"NOT FOUND in atlas; codes=DC,DCL,DCO,DG,I,I2,R1,R10A,R10B,R110,R1A,R2,R3,R4,R5,R8"
+Bernardsville,I,matched
 South Bound Brook,I / LI,matched
 Warren,GI,matched
 Cranford,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,DB,DC,DT,E1,IMR,NC,O1,O2,ORC,P1,R1,R2,R3,R4,R5,R6,R7,R8,RARR,RCC,RR,RSC1,RWG,VC"
