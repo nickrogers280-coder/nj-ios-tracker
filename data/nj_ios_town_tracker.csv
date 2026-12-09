@@ -26,7 +26,7 @@ Allendale Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ord
 Alpine Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/AL1893,0202
 Bergenfield Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/BE1383,0203
 Bogota Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/BO4055,0204
-Carlstadt Borough,Bergen,Unclear,Verified,,,226,541.7,539.7,0,,,Check recent ordinances,https://ecode360.com/11769584,0205
+Carlstadt Borough,Bergen,Unclear,Verified,,,223,532.5,530.5,0,,,Check recent ordinances,https://ecode360.com/11769584,0205
 Cliffside Park Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/CL4038,0206
 Closter Borough,Bergen,IOS permitted,Verified,4,,46,18.3,0,0,,,Check recent ordinances,https://ecode360.com/7051522,0207
 Cresskill Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/CR0806,0208
@@ -51,7 +51,7 @@ Haworth Borough,Bergen,Not permitted,Verified,,,0,0,0,0,,,Check recent ordinance
 Hillsdale Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/HI1394,0227
 Ho-Ho-Kus Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/HO0180,0228
 Leonia Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/LE0835,0229
-Little Ferry Borough,Bergen,IOS permitted,Light review,I-L,,28,53.7,53.7,25,,,Review the industrial zones still pending (25 lots),https://ecode360.com/34746089,0230
+Little Ferry Borough,Bergen,IOS permitted,Light review,I-L,,34,65.8,65.8,25,,,Review the industrial zones still pending (25 lots),https://ecode360.com/34746089,0230
 Lodi Borough,Bergen,IOS permitted,Verified,I-LI,,83,159.7,159.7,0,,,Check recent ordinances,https://ecode360.com/37140916,0231
 Lyndhurst Township,Bergen,IOS permitted,Verified,M-2,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/34772620,0232
 Mahwah Township,Bergen,IOS permitted,Verified,"B40, GI80","B200, CB360, IP120",220,694.0,592.9,0,2026-12-09,"Gained IP120 (Ord. No. 2102, 2026-06-08); Lost B12 (Ord. No. 2101, 2026-06-08)",,https://ecode360.com/42142555,0233
@@ -70,7 +70,7 @@ Palisades Park Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recen
 Paramus Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/PA1376,0246
 Park Ridge Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/PA0433,0247
 Ramsey Borough,Bergen,Accessory only,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/34123295,0248
-Ridgefield Borough,Bergen,Conditional only,Light review,,"E, F",99,309.0,309.0,0,,,Check recent ordinances,https://ecode360.com/9127225,0249
+Ridgefield Borough,Bergen,Conditional only,Light review,,"E, F",100,307.2,307.2,0,,,Check recent ordinances,https://ecode360.com/9127225,0249
 Ridgefield Park Village,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/RI0926,0250
 Ridgewood Village,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/RI1200,0251
 River Edge Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/RI1557,0252
@@ -92,7 +92,7 @@ Westwood Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordi
 Wood-Ridge Borough,Bergen,Accessory only,Light review,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/28840608,0269
 Woodcliff Lake Borough,Bergen,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/WO0158,0268
 Wyckoff Township,Bergen,Unclear,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/11431631,0270
-NJSEA Meadowlands District,Bergen/Hudson,IOS permitted,Verified,"HI, IB, LIB",IA,415,1090.1,1085.3,0,,,Check recent ordinances,https://njmc.s3.us-east-2.amazonaws.com/pdfs/general/NJSEA-regs-web-courtesy-copy-08-19-2019.pdf,NJSEA
+NJSEA Meadowlands District,Bergen/Hudson,IOS permitted,Verified,"HI, IB, LIB",IA,404,1068.5,1063.7,0,,,Check recent ordinances,https://njmc.s3.us-east-2.amazonaws.com/pdfs/general/NJSEA-regs-web-courtesy-copy-08-19-2019.pdf,NJSEA
 Bass River Township,Burlington,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://library.municode.com/nj/bass_river_township/codes/municipal_code?nodeId=TIT17ZO,0301
 Beverly City,Burlington,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/BE3153,0302
 Bordentown City,Burlington,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/BO1079,0303
@@ -222,13 +222,13 @@ Verona Township,Essex,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordina
 West Caldwell Township,Essex,Accessory only,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/35367190,0721
 West Orange Township,Essex,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/WE2734,0722
 Clayton Borough,Gloucester,Conditional only,Light review,,HIO / RIO-1 / RIO-2,15,32.2,0,18,,,Review the industrial zones still pending (18 lots),https://ecode360.com/30706670,0801
-Deptford Township,Gloucester,Not reviewed,Not reviewed,,,0,0,0,129,,,Find and read the zoning code,https://ecode360.com/DE0193,0802
+Deptford Township,Gloucester,IOS permitted,Verified,LI-1,,44,33.2,27.8,0,,,Check recent ordinances,https://deptford-nj.org/filestorage/34747/34759/34775/34863/2024_UDO_Recodification.pdf,0802
 East Greenwich Township,Gloucester,Unclear,Light review,,,0,0,0,0,,,Check recent ordinances,https://library.municode.com/nj/east_greenwich_township/codes/municipal_code?nodeId=TIT16LADECO_CH16.80ZOINZO,0803
 Elk Township,Gloucester,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/EL0633,0804
 Franklin Township,Gloucester,IOS permitted,Verified,"B, LM",,61,977.3,0,13,,,Review the industrial zones still pending (13 lots),https://ecode360.com/14249863,0805
 Glassboro Borough,Gloucester,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/GL0316,0806
 Greenwich Township,Gloucester,IOS permitted,Verified,M-D,,164,3209.0,2849.6,0,,,Check recent ordinances,https://ecode360.com/12214136,0807
-Harrison Township,Gloucester,Not permitted,Verified,,,0,0,0,5,,,Review the industrial zones still pending (5 lots),https://ecode360.com/7647575,0808
+Harrison Township,Gloucester,IOS permitted,Verified,PI,,1,1.0,1.0,0,,,Check recent ordinances,https://ecode360.com/HA1928,0808
 Logan Township,Gloucester,IOS permitted,Verified,"LI, RFI",,382,5708.7,3425.0,0,,,Check recent ordinances,https://ecode360.com/36756401,0809
 Mantua Township,Gloucester,IOS permitted,Verified,FLX,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/9576744,0810
 Monroe Township,Gloucester,Conditional only,Verified,,"BP, C, RG-C",1318,3849.4,809.8,25,,,Review the industrial zones still pending (25 lots),https://ecode360.com/7182448,0811
@@ -249,12 +249,12 @@ Bayonne City,Hudson,IOS permitted,Verified,"I-H, IL-B",,244,891.4,738.7,52,,,Rev
 East Newark Borough,Hudson,IOS permitted,Light review,I,,13,19.5,19.5,0,,,Check recent ordinances,https://ecode360.com/36266820,0902
 Guttenberg Town,Hudson,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/GU4099,0903
 Harrison Town,Hudson,Unclear,Not reviewed,,,0,0,0,61,,,Review the industrial zones still pending (61 lots),https://library.municode.com/nj/harrison/codes/code_of_ordinances?nodeId=TIT17LADEOR_ARTIVZO_17-81ZODI,0904
-Hoboken City,Hudson,Conditional only,Verified,,"I-1, I-2",604,29.5,29.5,1560,,,Review the industrial zones still pending (1560 lots),https://ecode360.com/15237722,0905
-Jersey City,Hudson,Not reviewed,Not reviewed,,,1,0.0,0.0,346,,,Find and read the zoning code,https://www.zoneomics.com/code/jersey-city-NJ/chapter_5,0906
-Kearny Town,Hudson,IOS permitted,Verified,"C-4, LI, M, SKI-N",SKI-S,424,1312.0,1310.4,77,,,Review the industrial zones still pending (77 lots),https://ecode360.com/36027729,0907
-North Bergen Township,Hudson,Not reviewed,Not reviewed,,,56,202.2,202.2,233,,,Find and read the zoning code,,0908
-Secaucus Town,Hudson,IOS permitted,Verified,I,,40,96.3,96.3,11,,,Review the industrial zones still pending (11 lots),https://ecode360.com/35541350,0909
-Union City,Hudson,Not reviewed,Not reviewed,,,0,0,0,0,,,Find and read the zoning code,,0910
+Hoboken City,Hudson,Conditional only,Verified,,"I-1, I-2",604,29.5,29.5,141,,,Review the industrial zones still pending (141 lots),https://ecode360.com/15237722,0905
+Jersey City,Hudson,IOS permitted,Verified,PI,,41,80.3,80.3,0,,,Check recent ordinances,https://library.municode.com/nj/jersey_city/codes/code_of_ordinances?nodeId=CH345ZO_ARTVZODEST_S345-49IINDI,0906
+Kearny Town,Hudson,IOS permitted,Verified,"C-4, LI, M, SKI-N",SKI-S,429,1331.1,1329.6,77,,,Review the industrial zones still pending (77 lots),https://ecode360.com/36027729,0907
+North Bergen Township,Hudson,Not reviewed,Not reviewed,,,59,214.4,214.4,233,,,Find and read the zoning code,,0908
+Secaucus Town,Hudson,IOS permitted,Verified,I,,39,85.5,85.5,11,,,Review the industrial zones still pending (11 lots),https://ecode360.com/35541350,0909
+Union City,Hudson,Not permitted,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/45711623,0910
 Weehawken Township,Hudson,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/WE4065,0911
 West New York Town,Hudson,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/WE0486,0912
 Alexandria Township,Hunterdon,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/AL1642,1001
@@ -302,7 +302,7 @@ East Brunswick Township,Middlesex,IOS permitted,Verified,I/M,,0,0,0,0,,,Check re
 Edison Township,Middlesex,Conditional only,Verified,,"L-I, RRRD",824,5566.8,4935.5,0,,,Check recent ordinances,https://ecode360.com/34717660,1205
 Helmetta Borough,Middlesex,Not reviewed,Not reviewed,,,0,0,0,0,,,Find and read the zoning code,,1206
 Highland Park Borough,Middlesex,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/HI2786,1207
-Jamesburg Borough,Middlesex,Not reviewed,Not reviewed,,,0,0,0,0,,,Find and read the zoning code,https://ecode360.com/36832671,1208
+Jamesburg Borough,Middlesex,Not permitted,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/JA4104/laws/LF2430022.pdf,1208
 Metuchen Borough,Middlesex,Not permitted,Light review,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/13500786,1209
 Middlesex Borough,Middlesex,IOS permitted,Verified,"CLW, HI, IND",,287,532.0,532.0,0,,,Check recent ordinances,https://ecode360.com/10338299,1210
 Milltown Borough,Middlesex,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/MI0642,1211
@@ -375,7 +375,7 @@ Wall Township,Monmouth,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordin
 West Long Branch Borough,Monmouth,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/WE4027,1353
 Boonton Town,Morris,IOS permitted,Verified,C-1,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/7163621,1401
 Boonton Township,Morris,Accessory only,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/8467347,1402
-Butler Borough,Morris,Not reviewed,Not reviewed,,,0,0,0,37,,,Find and read the zoning code,,1403
+Butler Borough,Morris,Not permitted,Verified,,,0,0,0,0,,,Check recent ordinances,https://www.butlerborough.com/,1403
 Chatham Borough,Morris,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/CH0482,1404
 Chatham Township,Morris,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/CH4056,1405
 Chester Borough,Morris,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/CH1917,1406
@@ -401,7 +401,7 @@ Morristown Town,Morris,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordin
 Mount Arlington Borough,Morris,Accessory only,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/35507125,1426
 Mount Olive Township,Morris,IOS permitted,Verified,LI,,58,181.9,0,0,,,Check recent ordinances,https://ecode360.com/29935736,1427
 Mountain Lakes Borough,Morris,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/MO1514,1425
-Netcong Borough,Morris,IOS permitted,Verified,I-2,,2,27.2,27.2,27,,,Review the industrial zones still pending (27 lots),https://ecode360.com/11256393,1428
+Netcong Borough,Morris,IOS permitted,Verified,"I-2, I-3",,29,41.5,41.5,0,,,Check recent ordinances,https://ecode360.com/11256393,1428
 Parsippany-Troy Hills Township,Morris,IOS permitted,Verified,"LIW-2, LIW-5",,76,279.7,279.7,0,,,Check recent ordinances,https://ecode360.com/5103668,1429
 Pequannock Township,Morris,IOS permitted,Verified,I-1A,,14,55.3,55.3,0,,,Check recent ordinances,https://ecode360.com/36924544,1431
 Randolph Township,Morris,Conditional only,Verified,,"I-1, I-2",123,497.3,33.4,0,,,Check recent ordinances,https://library.municode.com/nj/randolph_township/codes/land_development_code?nodeId=LAND_DEVELOPMENT_CODE_ARTIIIZO_15-32INDI,1432
@@ -452,7 +452,7 @@ Hawthorne Borough,Passaic,Accessory only,Light review,,,0,0,0,0,,,Check recent o
 Little Falls Township,Passaic,Not permitted,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/6923297,1605
 North Haledon Borough,Passaic,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/NO1017,1606
 Passaic City,Passaic,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/PA1001,1607
-Paterson City,Passaic,Not reviewed,Not reviewed,,,0,0,0,993,,,Find and read the zoning code,https://ecode360.com/8555153,1608
+Paterson City,Passaic,IOS permitted,Verified,"I-1, I-2, MU",,1684,557.1,557.1,0,,,Check recent ordinances,https://www.patersonnj.gov/egov/documents/1463423538_57518.pdf,1608
 Pompton Lakes Borough,Passaic,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/PO0300,1609
 Prospect Park Borough,Passaic,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/PR0441,1610
 Ringwood Borough,Passaic,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/RI4114,1611
@@ -484,7 +484,7 @@ Branchburg Township,Somerset,IOS permitted,Verified,(zones in LDO § 3-15 and §
 Bridgewater Township,Somerset,IOS permitted,Verified,"M-1A, M1-C",GCM,155,325.3,325.3,0,,,Check recent ordinances,https://ecode360.com/8962681,1806
 Far Hills Borough,Somerset,Not reviewed,Not reviewed,,,0,0,0,0,,,Find and read the zoning code,,1807
 Franklin Township,Somerset,Accessory only,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/6274401,1808
-Green Brook Township,Somerset,Not reviewed,Not reviewed,,,0,0,0,5,,,Find and read the zoning code,https://ecode360.com/GR1909,1809
+Green Brook Township,Somerset,Not permitted,Verified,,,0,0,0,0,,,Check recent ordinances,https://www.greenbrooktwp.org/_readwritedata/_file_depot/TGB%20Zoning%20Ordinance%20Updated%202025.pdf,1809
 Hillsborough Township,Somerset,IOS permitted,Light review,I-1 / I-2 / I-3,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/10256869,1810
 Manville Borough,Somerset,Unclear,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/47632861,1811
 Millstone Borough,Somerset,Scan: no IOS uses,Verified,,,0,0,0,0,,,Check recent ordinances,https://ecode360.com/MI4042,1812

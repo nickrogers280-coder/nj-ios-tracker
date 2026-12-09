@@ -63,10 +63,16 @@ Nutley,M-1,matched
 Nutley,M-2,"NOT FOUND in atlas; codes=B1,B2,B3,B3A,B4,M,M1,MO,P,PRD,R1,R1A,R1AA,R2,R3,RSC"
 Nutley,M,matched
 Nutley,M-O,matched
+Deptford,LI-1,matched
+Deptford,ROM,matched
+Deptford,LI-2,matched
 Franklin Township (Gloucester),B,matched
 Franklin Township (Gloucester),LM,matched
 Greenwich (Gloucester),M-D,matched
 Greenwich (Gloucester),BP,matched
+Harrison (Gloucester),PI,matched
+Harrison (Gloucester),C-55,matched
+Harrison (Gloucester),C-56,matched
 Logan,LI,matched
 Logan,RFI,matched
 Logan,RCC,matched
@@ -85,6 +91,8 @@ Bayonne,IL-B,matched
 Bayonne,BMHD,"NOT FOUND in atlas; codes=BMHO,C1,C2,CBD,HC,IH,ILA,ILB,ORS,R1,R2,R3,RM,TDD,UBD,WD,WR"
 Bayonne,IL-A,matched
 East Newark,I,matched
+Jersey City,PI,matched
+Jersey City,I,matched
 Kearny,C-4,matched
 Kearny,LI,matched
 Kearny,M,matched
@@ -147,6 +155,7 @@ Mount Olive,G-I,matched
 Mount Olive,M,matched
 Mount Olive,FTZ,"NOT FOUND in atlas; codes=AR,C1,C2,CLI,CR3,FTZ1,FTZ2,FTZ3,FTZ4,GI,L,LI,M,P,PB,PC2,R1,R2,R3,R3SC,R4,R5,R5/ML,R6,R7,RRA,RRAA"
 Netcong,I-2,matched
+Netcong,I-3,matched
 Netcong,I-1,matched
 Netcong,B,matched
 Parsippany-Troy Hills,LIW-2,matched
@@ -168,6 +177,11 @@ Ocean Township (Ocean),I-1,"NOT FOUND in atlas; codes=BC,C1,C2,EC,FO,PA,PRD,PV,R
 Toms River,I,matched
 Toms River,HB / RHB,matched
 Toms River,LI,matched
+Paterson,I-1,matched
+Paterson,I-2,matched
+Paterson,MU,matched
+Paterson,PUID,matched
+Paterson,I-T,matched
 Wayne,I,matched
 Carneys Point,*,no zoning map layer yet
 Bound Brook,I-P,matched
@@ -233,6 +247,7 @@ Monroe Township (Gloucester),C,matched
 Monroe Township (Gloucester),RG-C,matched
 Hoboken,I-1,matched
 Hoboken,I-2,matched
+Hoboken,Northwest - RPA,matched
 Kingwood,BP,matched
 Edison,L-I,matched
 Edison,RRRD,matched
@@ -253,7 +268,7 @@ Washington (Morris),C-2,matched
 Washington (Morris),OR/I,matched
 Wharton,MB,matched
 Wharton,I-1 / I-2 / I-3,matched
-Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=CM,CN,CPHD,CV,ML1,ML2,ML3,ML4,ML5,PA,PF,PI,PV,PW,R10,R15,R20,R40,R6,R75,RC,RC75,RH,RL,RL/AC,RM,RMF"
+Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=C,GB,MC,RA,RB"
 Lakehurst,LI,matched
 Little Egg Harbor,LI,matched
 Clifton,M-2,matched
@@ -366,12 +381,14 @@ West Cape May,*,no zoning map layer yet
 Glen Ridge,(all zones),"NOT FOUND in atlas; codes=B,BRO,C1,H,MR,OSH,PRD,R1100,R1125,R185,R2,R3,R4,R5"
 Livingston,CI,matched
 Livingston,I,matched
-Harrison (Gloucester),C-55,matched
+Union City,(all zones),"NOT FOUND in atlas; codes=8THSTREETREDEVELOPMENTAREA,CN,DBG,DRS,DST,DY,MU,P,R"
+Union City,MU,matched
 Readington,(all zones),"NOT FOUND in atlas; codes=AR,ARAH1,ARAH2,ARAH3,B,HR,MFAH2,MFAH3,MFAH4,MFAH5,NSRA,PND,PND/SCV,PND1,PND2,PO,R1,RO,ROM1,ROM1/WMG,ROM2,RR,SC2,SRR,VC,VH,VR,VR/SC4,VR1,VRAH1"
 Readington,ROM-1,matched
 Readington,ROM-2,matched
 Ewing,*,no zoning map layer yet
 Robbinsville,*,no zoning map layer yet
+Jamesburg,(all zones),"NOT FOUND in atlas; codes=ARR,CBD,NC,O,PO/R,PR,R100,R75,RB,RC,RH,RTC"
 Metuchen,LI,matched
 Monroe Township,H-D,matched
 Monroe Township,L-I,matched
@@ -382,6 +399,8 @@ Plainsboro,GB,matched
 Plainsboro,I-100 / I-200,matched
 Bradley Beach,(all zones),"NOT FOUND in atlas; codes=BOR,GB,GBW,OP,R1,RB,RT"
 Fair Haven,(all zones),"NOT FOUND in atlas; codes=B1,B2,PB,R10,R10A,R10B,R15,R20,R30,R40,R5,R75"
+Butler,LI,matched
+Butler,LI/CBD,matched
 Chester Township,(all zones),"NOT FOUND in atlas; codes=B,LB,P,PO/R,R1,R10,R2,R3,R5,RC,WR"
 Beachwood,B-3,matched
 Haledon,D,matched
@@ -394,6 +413,7 @@ Bedminster,(all zones),"NOT FOUND in atlas; codes=MF,OP,OR,ORV,P,PRD,PUD,R1,R1/2
 Bernards,(all zones),"NOT FOUND in atlas; codes=DC,DCL,DCO,DG,I,I2,R1,R10A,R10B,R110,R1A,R2,R3,R4,R5,R8"
 Bernardsville,(all zones),"NOT FOUND in atlas; codes=DC,DCL,DCO,DG,I,I2,R1,R10A,R10B,R110,R1A,R2,R3,R4,R5,R8"
 Bernardsville,I,matched
+Green Brook,I,matched
 South Bound Brook,I / LI,matched
 Warren,GI,matched
 Cranford,(all zones),"NOT FOUND in atlas; codes=C1,C2,C3,DB,DC,DT,E1,IMR,NC,O1,O2,ORC,P1,R1,R2,R3,R4,R5,R6,R7,R8,RARR,RCC,RR,RSC1,RWG,VC"
