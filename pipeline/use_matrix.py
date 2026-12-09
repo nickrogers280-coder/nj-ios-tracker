@@ -183,7 +183,6 @@ Berkeley Heights|LI : tp=C vh=C
 Washington Township (Warren)|HC / GC : co=C eq=C
 East Rutherford|I : tt=P re=P ma=X
 Wyckoff|L-1 : ma=U tt=X se=X
-Delran|(industrial zones) : ge=U
 Audubon|C : eq=U ac=A
 Nutley|M : ge=U
 East Greenwich|I : ge=U
@@ -196,18 +195,24 @@ Morris Plains|I : ge=P
 Morris Plains|L-1 : ge=P
 Morris Plains|L-2 : ge=P
 Toms River|HB / RHB : co=U
-Haledon|D / E : ge=U
 Kenilworth|(industrial zones) : ma=U se=U ge=U
 Rahway|I-H : ge=U
 Franklin Township (Warren)|I : ge=U
 Franklin Township (Warren)|HC : ge=U
-Hardwick|(conditional use zone) : tp=U
 Weymouth|(zones listing bulk storage as accessory) : eq=A ma=A ac=A
 Bordentown Township|REO : ac=A
 Springfield Township (Burlington)|LI-1 : vh=A ac=C
 Newark|EWR : ct=P ac=C
 Bayonne|IL-A : tt=X ma=A ac=A
 Bethlehem|MFG : ac=A
+Mahwah|GI80 : tt=P co=P eq=P ma=P
+Mahwah|B40 : tt=P vh=P ge=C
+Mahwah|B12 : tt=P vh=P ge=C
+Ramsey|I.P. : ac=A tp=X re=X
+Ramsey|B-3 : ac=A tp=X re=X
+Delran|C-2 : ma=U
+Mount Arlington|B-1 : ac=A
+Mount Arlington|OB : ac=A
 Clinton Township|(commercial/industrial zones) : ma=A ac=A
 Old Bridge|EDO : ac=A
 Piscataway|LI-1 / LI-2 / LI-5 / M-1 / M-2 / M-5 : tt=A eq=A ma=A re=X ac=A
