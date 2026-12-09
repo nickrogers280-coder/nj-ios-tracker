@@ -6,7 +6,9 @@ F = "PAMS_PIN,PCL_MUN,MUN_NAME,COUNTY,PCLBLOCK,PCLLOT,PCLQCODE,PROP_CLASS,PROP_L
 def get(params, tries=6):
     for i in range(tries):
         try:
-            return json.load(urllib.request.urlopen(urllib.request.Request(P, data=urllib.parse.urlencode(params).encode()), timeout=180))
+            j = json.load(urllib.request.urlopen(urllib.request.Request(P, data=urllib.parse.urlencode(params).encode()), timeout=180))
+            if 'error' in j: raise RuntimeError(j['error'])  # an error body has no features; retry instead of reading it as an empty page
+            return j
         except Exception as e:
             print('retry', e, file=sys.stderr); time.sleep(4 * (i + 1))
     raise RuntimeError('parcel query failed')
