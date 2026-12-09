@@ -745,6 +745,13 @@ aside{overflow:hidden}
 .pp .nn{font-size:11.5px;color:var(--muted);margin-top:4px}
 .pp details{font-size:12px;margin-top:6px}.pp summary{cursor:pointer;color:var(--accent)}
 .pp details .uses{max-height:150px;border-top:0;padding-top:4px}
+.pp .env{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.pp .env h4{font-size:12px;margin:0 0 4px;font-weight:600}
+.pp .er{display:grid;grid-template-columns:92px 1fr;gap:6px;font-size:12px;padding:1px 0}
+.pp .eb{display:inline-block;text-align:center;border-radius:3px;font-size:10.5px;font-weight:600;color:#fff;padding:1px 0}
+.pp .docs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin-top:5px}
+.envchip{display:inline-block;font-size:10.5px;font-weight:600;border-radius:3px;padding:0 5px;color:#fff;margin-left:4px;vertical-align:1px}
+.envnote{font-size:11.5px;color:var(--muted)}
 .legend{background:var(--panel);color:var(--ink);padding:8px 10px;border-radius:6px;border:1px solid var(--line);font-size:12px;line-height:1.6}
 .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
 .leaflet-bar a{background:var(--panel);color:var(--ink);border-bottom-color:var(--line)}
@@ -803,11 +810,21 @@ body{margin:0}
     <label class="chk"><input type="checkbox" id="hideres" checked>Hide lots used as homes, schools, churches, cemeteries</label>
     <label class="chk"><input type="checkbox" id="hiderd">Hide lots in redevelopment areas</label>
     <label class="chk"><input type="checkbox" id="showz" checked>Show zone outlines</label>
+    <div><div class="lbl">Environmental screen (NJDEP, FEMA)</div>
+      <div class="row">
+        <div><div class="lbl">Wetlands on lot</div><select id="fwet"><option value="">Any</option><option value="25">Under 25%</option><option value="10">Under 10%</option><option value="1">None mapped</option></select></div>
+        <div><div class="lbl">100-yr flood zone</div><select id="fflood"><option value="">Any</option><option value="50">Under half the lot</option><option value="1">Outside it</option></select></div>
+      </div>
+      <div class="row" style="margin-top:4px">
+        <div><div class="lbl">Contamination cases</div><select id="fsrp"><option value="">Any</option><option value="a">No active case</option><option value="n">No case on record</option><option value="y">Only lots with a case</option></select></div>
+        <div><div class="lbl">Map layers</div><div class="envnote">Wetlands, flood and contaminated-site layers are in the layer box at top right.</div></div>
+      </div></div>
   </div>
-  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabP" aria-selected="true">Largest parcels</button><button type="button" role="tab" id="tabA" aria-selected="false">Zoning alerts <span id="acount"></span></button></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabP" aria-selected="true">Largest parcels</button><button type="button" role="tab" id="tabA" aria-selected="false">Zoning alerts <span id="acount"></span></button><button type="button" role="tab" id="tabE" aria-selected="false">Environmental</button></div>
   <div class="list" id="list"><div class="lh">Largest parcels in view</div></div>
+  <div class="list" id="envlist" hidden><div class="lh">Environmental records on lots in view</div></div>
   <div class="list" id="alerts" hidden><div class="lh">Ordinances that gained or lost IOS zoning</div></div>
-  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owners come from county tax records for the top targets so far; LLC principals come from deeds, mortgages and easements at the county clerk. Building square footage only shows where the tax record lists it. Satellite imagery by default; switch to the street map at top right. Verify zoning with the town before relying on it.</div>
+  <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owners come from county tax records for the top targets so far; LLC principals come from deeds, mortgages and easements at the county clerk. Building square footage only shows where the tax record lists it. Satellite imagery by default; switch to the street map at top right. Environmental screen: NJDEP 2020 wetlands, FEMA effective flood zones, NJDEP Site Remediation Program site boundaries, underground storage tanks, landfills and indoor air notices, overlaid on each lot; it is a desktop screen, not a Phase I. Verify zoning with the town before relying on it.</div>
 </aside>
 <div style="position:relative;min-height:0"><div id="map"></div><div class="loading" id="loading">Loading parcels…</div></div>
 </div>
@@ -824,7 +841,6 @@ const baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/
 const satLabels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,pane:'overlayPane'});
 const baseStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'});
 const satellite=L.layerGroup([baseSat,satLabels]).addTo(map);
-L.control.layers({'Satellite':satellite,'Street map':baseStreet},null,{position:'topright',collapsed:false}).addTo(map);
 const R=L.canvas({padding:.3,tolerance:3});
 let IDX=null,LOADED=new Set(),LOADING=new Set(),P=null,Z=null,parcelLayer=null,zoneLayer=null,hwyLayer=null,muniLayer=null,hwyLabels=[];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -864,21 +880,129 @@ function popup(f){
   <dt>Interchange</dt><dd>${p.dh!=null?p.dh+' mi':'–'}${p.nh?' · '+esc(p.nh):''}</dd><dt>Checked</dt><dd>${esc(z.v)}</dd>${p.rd?`<dt>Redevelopment</dt><dd>${esc(p.rd)} (plan may override zone)</dd>`:''}</dl>
   ${p.f?`<div class="bl" style="color:var(--t1)">${esc(p.f)}</div>`:''}
   ${uses(z,p.t)}
+  ${envBlock(p,z,c)}
   <div style="margin-top:8px"><a href="${g}" target="_blank" rel="noopener">Open aerial in Google Maps ↗</a></div></div>`;
 }
+// ---------- environmental screen ----------
+let ENV=null;
+const ekey=p=>P.zones[p.k].m+'|'+p.b+'|'+p.l+'|'+(p.q||'');
+const envOf=p=>ENV?ENV.lots[ekey(p)]:undefined;
+const ACT=s=>/^Active|^Pending/.test(s||'');
+function envOk(p){
+  const w=$('fwet').value,fl=$('fflood').value,sr=$('fsrp').value; if(!w&&!fl&&!sr) return true;
+  const e=envOf(p); if(!e) return !ENV; // keep everything until the screen loads
+  if(w&&(e.wp||0)>=+w) return false;
+  if(fl&&(e.fp||0)>=+fl) return false;
+  const ss=(e.s||[]).map(i=>ENV.sites[i][3]);
+  if(sr==='a'&&ss.some(ACT)) return false;
+  if(sr==='n'&&ss.length) return false;
+  if(sr==='y'&&!ss.length) return false;
+  return true;
+}
+function envChips(e){ if(!e) return ''; const o=[];
+  if(e.wp) o.push(`<span class="envchip" style="background:#0f766e">Wetlands ${e.wp}%</span>`);
+  if(e.fp) o.push(`<span class="envchip" style="background:#1d4ed8">Flood ${esc(e.fz)} ${e.fp}%</span>`);
+  if(e.s&&e.s.length) o.push(`<span class="envchip" style="background:${e.s.some(i=>ACT(ENV.sites[i][3]))?'#b91c1c':'#6b7280'}">SRP</span>`);
+  if(e.u) o.push('<span class="envchip" style="background:#92400e">UST</span>');
+  if(e.lf) o.push('<span class="envchip" style="background:#57534e">Landfill</span>');
+  if(e.ia) o.push('<span class="envchip" style="background:#7e22ce">Indoor air</span>');
+  return o.join(''); }
+const DM='https://www13.state.nj.us/DataMiner/';
+function envBlock(p,z,c){
+  const ll=c.lat.toFixed(6)+','+c.lng.toFixed(6);
+  const gw=`https://www.arcgis.com/apps/mapviewer/index.html?webmap=d76e27e4e4b74c83b764f7674df75835&center=${c.lng.toFixed(6)},${c.lat.toFixed(6)}&level=18`;
+  const docs=`<div class="docs"><a href="${gw}" target="_blank" rel="noopener">NJ-GeoWeb ↗</a><a href="https://msc.fema.gov/portal/search?AddressQuery=${encodeURIComponent(ll)}" target="_blank" rel="noopener">FEMA flood map ↗</a><a href="${DM}" target="_blank" rel="noopener">NJDEP DataMiner ↗</a><a href="https://experience.arcgis.com/experience/f26272f8a41c4aeea77ac6f9b3c80ebb" target="_blank" rel="noopener">Known Contaminated Sites ↗</a><a href="https://njfloodmapper.org/" target="_blank" rel="noopener">NJ Flood Mapper ↗</a></div>`;
+  if(!ENV) return `<div class="env"><h4>Environmental</h4><div class="nn">Environmental screen is still loading. Reopen this lot in a moment.</div>${docs}</div>`;
+  const e=envOf(p);
+  if(!e) return `<div class="env"><h4>Environmental</h4><div class="nn">This lot has not been screened yet.</div>${docs}</div>`;
+  const row=(lbl,col,txt)=>`<div class="er"><span class="eb" style="background:${col}">${lbl}</span><span>${txt}</span></div>`;
+  const r=[];
+  r.push(e.wp?row('Wetlands','#0f766e',`${e.wp}% of lot (${e.wa} ac) · ${esc(e.wt)}`):row('Wetlands','#94a3b8','None mapped (NJDEP 2020)'));
+  r.push(e.fz?row('Flood','#1d4ed8',e.fp?`Zone ${esc(e.fz)} on ${e.fp}% of lot${e.fb?' · BFE '+e.fb+' ft':''}${e.fw?' · <b>floodway</b>':''}`:`Zone ${esc(e.fz)} (500-yr) only`):row('Flood','#94a3b8','Outside FEMA 100- and 500-yr zones'));
+  if(e.s&&e.s.length) e.s.forEach(i=>{const s=ENV.sites[i];r.push(row('SRP case',ACT(s[3])?'#b91c1c':'#6b7280',`<b>${esc(s[1]||'Site')}</b>${s[2]?' · '+esc(s[2]):''}<br>${esc(s[3])} · Preferred ID <span class="bl">${esc(s[0])}</span>`))});
+  else r.push(row('SRP case','#94a3b8','No Site Remediation case boundary on this lot'));
+  if(e.u) e.u.forEach(u=>r.push(row('UST','#92400e',`${esc(u[1])} · ${u[2]} active of ${u[3]} tanks · ID <span class="bl">${esc(u[0])}</span>`)));
+  if(e.lf) r.push(row('Landfill','#57534e',esc(e.lf)));
+  if(e.ia) r.push(row('Indoor air','#7e22ce','Indoor air notification area: '+esc(e.ia)));
+  const dmTip=(e.s&&e.s.length)||e.u?'<div class="nn">For case documents, open DataMiner, pick Site Remediation, run "All SRP Sites by Selected PI Number" with the Preferred ID above, then open the Site Detail and Case reports. Full files: NJDEP OPRA.</div>':'';
+  return `<div class="env"><h4>Environmental</h4>${r.join('')}<div class="live" data-live="1"><div class="nn">Checking NJDEP deed notices, CEAs and the Known Contaminated Sites list…</div></div>${dmTip}${docs}<div class="nn">Screened ${esc(ENV.asof)} from NJDEP and FEMA GIS. Not a Phase I.</div></div>`;
+}
+// Live NJDEP checks that only the state's own server has (deed notices, CEAs, KCS list, brownfields)
+const DEP='https://mapsdep.nj.gov/arcgis/rest/services/Features/';
+const LIVE=[
+  ['Known Contaminated Sites','Environmental_NJEMS/MapServer/0','*',150,'#b91c1c'],
+  ['Deed notice','Environmental/MapServer/40','*',0,'#9a3412'],
+  ['Groundwater CEA','Environmental_mon_gw/MapServer/11','*',0,'#0e7490'],
+  ['Brownfield inventory','Environmental_mon/MapServer/36','*',150,'#4d7c0f'],
+];
+function liveName(a){ for(const k of ['SITE_NAME','PI_NAME','NAME','CEA_NAME','SITE','FAC_NAME','PROJECT_NAME']) if(a[k]) return a[k]; return ''; }
+function liveId(a){ for(const k of ['PREF_ID_NUM','PI_NUMBER','PI_ID','PREF_ID']) if(a[k]) return a[k]; return ''; }
+function liveCheck(f,el){
+  const g=L.geoJSON(f.geometry).getBounds(), feet=v=>v/364000;
+  Promise.all(LIVE.map(([lbl,path,fields,buf,col])=>{
+    const pad=feet(buf), env=[g.getWest()-pad,g.getSouth()-pad,g.getEast()+pad,g.getNorth()+pad].join(',');
+    const u=DEP+path+'/query?'+new URLSearchParams({geometry:env,geometryType:'esriGeometryEnvelope',inSR:4326,spatialRel:'esriSpatialRelIntersects',outFields:fields,returnGeometry:false,f:'json',resultRecordCount:5});
+    return fetch(u).then(r=>r.json()).then(j=>{ if(j.error) throw j.error; return [lbl,col,(j.features||[]).map(x=>x.attributes)]; }).catch(()=>[lbl,col,null]);
+  })).then(res=>{
+    const ok=res.filter(r=>r[2]!==null);
+    if(!ok.length){ el.innerHTML='<div class="nn">NJDEP\'s live map server did not answer, so deed notices, CEAs and the KCS list were not checked. Use NJ-GeoWeb below.</div>'; return; }
+    const hits=ok.filter(r=>r[2].length), miss=ok.filter(r=>!r[2].length).map(r=>r[0]);
+    el.innerHTML=hits.map(([lbl,col,a])=>a.map(x=>`<div class="er"><span class="eb" style="background:${col}">${esc(lbl.replace('Known Contaminated Sites','KCS list'))}</span><span>${esc(liveName(x)||'On record')}${x.STATUS?' · '+esc(x.STATUS):''}${x.REMEDIAL_LEVEL?' · '+esc(x.REMEDIAL_LEVEL):''}${liveId(x)?` · ID <span class="bl">${esc(liveId(x))}</span>`:''}</span></div>`).join('')).join('')+
+      (miss.length?`<div class="nn">None on or near the lot: ${miss.join(', ')} (live NJDEP check).</div>`:'')+
+      (ok.length<LIVE.length?`<div class="nn">Not checked (server did not answer): ${res.filter(r=>r[2]===null).map(r=>r[0]).join(', ')}.</div>`:'');
+  });
+}
+// Live overlay layers from NJDEP's public feature services, drawn for the current view
+const LAYERS={
+  'Wetlands (NJDEP 2020)':{u:'https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Wetlands_2020/FeatureServer/14',f:'LABEL20,ACRES',min:13,st:()=>({color:'#14b8a6',weight:1,fillColor:'#2dd4bf',fillOpacity:.35}),tip:a=>`${(a.LABEL20||'Wetland').toLowerCase()} · ${(+a.ACRES||0).toFixed(1)} ac`},
+  'FEMA flood zones':{u:'https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/FEMA_Effective_Flood_Hazard_Areas/FeatureServer/18',f:'FLD_ZONE,ZONE_SUBTY,STATIC_BFE',min:13,w:"FLD_ZONE<>'X' OR ZONE_SUBTY LIKE '%0.2%'",st:f=>{const x=f.properties.FLD_ZONE==='X',fw=/FLOODWAY/i.test(f.properties.ZONE_SUBTY||'');return {color:fw?'#1e3a8a':x?'#93c5fd':'#2563eb',weight:fw?1.5:.8,fillColor:x?'#93c5fd':'#3b82f6',fillOpacity:x?.18:.32,dashArray:x?'3 3':null}},tip:a=>`Flood zone ${a.FLD_ZONE}${a.ZONE_SUBTY?' · '+a.ZONE_SUBTY.toLowerCase():''}${a.STATIC_BFE>-900?' · BFE '+a.STATIC_BFE+' ft':''}`},
+  'Contaminated sites (NJDEP SRP)':{u:'https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Site_Remediation_Program_Site_Boundaries_in_New_Jersey/FeatureServer/99993',f:'PI_NAME,PREF_ID_NUM,CASE_STATUS',min:13,w:"SHAPE_STATUS='Active' AND CASE_STATUS NOT LIKE '%UHOT%'",st:f=>({color:ACT(f.properties.CASE_STATUS)?'#ef4444':'#a8a29e',weight:1.5,fillColor:ACT(f.properties.CASE_STATUS)?'#ef4444':'#a8a29e',fillOpacity:.15,dashArray:'4 3'}),tip:a=>`${a.PI_NAME||'SRP site'} · ${a.CASE_STATUS||''} · ID ${a.PREF_ID_NUM||''}`},
+};
+const LIVE_ON={};
+function liveLayer(name){
+  const d=LAYERS[name], grp=L.layerGroup(); let seq=0;
+  grp.refresh=()=>{ if(!map.hasLayer(grp)) return; const my=++seq; grp.clearLayers();
+    if(map.getZoom()<d.min){ envHint(); return; } envHint();
+    const b=map.getBounds(), tol=(b.getEast()-b.getWest())/map.getSize().x;
+    const q=new URLSearchParams({where:d.w||'1=1',geometry:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(','),geometryType:'esriGeometryEnvelope',inSR:4326,outSR:4326,spatialRel:'esriSpatialRelIntersects',outFields:d.f,f:'geojson',maxAllowableOffset:tol,geometryPrecision:6,resultRecordCount:2000});
+    fetch(d.u+'/query?'+q).then(r=>r.json()).then(j=>{ if(my!==seq) return; L.geoJSON(j,{renderer:ER,style:d.st,interactive:false}).addTo(grp); if(parcelLayer) parcelLayer.bringToFront(); }).catch(e=>console.error(name,e));
+  };
+  grp.on('add',()=>{LIVE_ON[name]=1;grp.refresh()}); grp.on('remove',()=>{delete LIVE_ON[name];envHint()});
+  map.on('moveend',grp.refresh);
+  return grp;
+}
+map.createPane('envPane').style.zIndex=390;
+const ER=L.canvas({padding:.3,pane:'envPane'});
+function envHint(){ const need=Object.keys(LIVE_ON).filter(n=>map.getZoom()<LAYERS[n].min); const el=$('envhint'); if(!el) return; el.hidden=!need.length; el.textContent=need.length?'Zoom in closer to see '+need.join(', ').toLowerCase()+'.':''; }
+function envList(){
+  const el=$('envlist'); if(!parcelLayer) return;
+  if(!ENV){ el.innerHTML='<div class="lh">Environmental screen is loading…</div>'; return; }
+  const b=map.getBounds(), rows=[];
+  parcelLayer.eachLayer(l=>{const c=l.getBounds().getCenter(); if(!b.contains(c)) return; const e=envOf(l.feature.properties); if(e&&(e.wp||e.fp||e.s||e.u||e.lf||e.ia)) rows.push([l,e])});
+  const score=e=>((e.s||[]).some(i=>ACT(ENV.sites[i][3]))?1000:0)+(e.s?300:0)+(e.lf?250:0)+(e.ia?200:0)+(e.fw?150:0)+(e.fp||0)+(e.wp||0)+(e.u?50:0);
+  rows.sort((a,b)=>score(b[1])-score(a[1])||(b[0].feature.properties.ac||0)-(a[0].feature.properties.ac||0));
+  let n=0; parcelLayer.eachLayer(l=>{if(b.contains(l.getBounds().getCenter())) n++});
+  el.innerHTML=`<div class="lh">Lots in view with environmental records · ${rows.length.toLocaleString()} of ${n.toLocaleString()}</div>`;
+  rows.slice(0,150).forEach(([l,e])=>{const p=l.feature.properties,z=P.zones[p.k];const bt=document.createElement('button');bt.className='item';
+    bt.innerHTML=`<span class="bar" style="background:${tc(p.t)}"></span><span style="min-width:0"><div class="t">${esc(p.a||'Block '+p.b+' Lot '+p.l)}</div><div class="s">${esc(z.m)} · B ${esc(p.b)} L ${esc(p.l)}</div><div>${envChips(e)}</div></span><span class="ac">${p.ac!=null?p.ac.toFixed(1):'–'} ac</span>`;
+    bt.onclick=()=>{map.fitBounds(l.getBounds(),{maxZoom:17});l.openPopup()}; el.appendChild(bt)});
+}
+const OVL={}, SWX={'Wetlands (NJDEP 2020)':'#2dd4bf','FEMA flood zones':'#3b82f6','Contaminated sites (NJDEP SRP)':'#ef4444'}; Object.keys(LAYERS).forEach(n=>OVL[`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${SWX[n]};margin-right:4px;vertical-align:-1px"></span>${n}`]=liveLayer(n));
+L.control.layers({'Satellite':satellite,'Street map':baseStreet},OVL,{position:'topright',collapsed:false}).addTo(map);
+{const h=L.control({position:'topright'}); h.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.id='envhint';d.hidden=true;return d}; h.addTo(map);}
 function filt(){
   const tiers=[1,2,3,4,6,7].filter(t=>$('t'+t).checked), co=$('county').value, tw=$('town').value, mi=+$('minac').value||0, md=+$('maxd').value, hr=$('hideres').checked, hd=$('hiderd').checked, nd=$('need').value, nc=$('needc').checked;
-  return f=>{const p=f.properties;return tiers.includes(p.t)&&(!co||p.c===co)&&(!tw||P.zones[p.k].m===tw)&&((p.ac??0)>=mi)&&(md>=5||(p.dh!=null&&p.dh<=md))&&!(hr&&p.f)&&!(hd&&p.rd)&&(nd===''||(s=>s==='P'||(nc&&s==='C'))((P.zones[p.k].uc||'')[+nd]))};
+  return f=>{const p=f.properties;return tiers.includes(p.t)&&(!co||p.c===co)&&(!tw||P.zones[p.k].m===tw)&&((p.ac??0)>=mi)&&(md>=5||(p.dh!=null&&p.dh<=md))&&!(hr&&p.f)&&!(hd&&p.rd)&&(nd===''||(s=>s==='P'||(nc&&s==='C'))((P.zones[p.k].uc||'')[+nd]))&&envOk(p)};
 }
 function draw(){
   $('dlab').textContent=+$('maxd').value>=5?'any':$('maxd').value;
   if(parcelLayer) map.removeLayer(parcelLayer);
   const ok=filt(); const fs=P.features.filter(ok);
-  parcelLayer=L.geoJSON({type:'FeatureCollection',features:fs},{renderer:R,style:f=>({color:tc(f.properties.t),weight:.8,fillColor:tc(f.properties.t),fillOpacity:.6,opacity:1}),onEachFeature:(f,l)=>l.bindPopup(()=>popup(f),{maxWidth:330,maxHeight:520})}).addTo(map);
+  parcelLayer=L.geoJSON({type:'FeatureCollection',features:fs},{renderer:R,style:f=>({color:tc(f.properties.t),weight:.8,fillColor:tc(f.properties.t),fillOpacity:.6,opacity:1}),onEachFeature:(f,l)=>{l.bindPopup(()=>popup(f),{maxWidth:330,maxHeight:520});l.on('popupopen',ev=>{const el=ev.popup.getElement().querySelector('[data-live]');if(el)liveCheck(f,el)})}}).addTo(map);
   if(zoneLayer){ $('showz').checked?zoneLayer.addTo(map):map.removeLayer(zoneLayer); zoneLayer.setStyle(zs); parcelLayer.bringToFront(); }
   const towns=new Set(fs.map(f=>P.zones[f.properties.k].m));
   $('sN').textContent=fs.length.toLocaleString(); $('sA').textContent=Math.round(fs.reduce((a,f)=>a+(f.properties.ac||0),0)).toLocaleString(); $('sT').textContent=towns.size;
-  list();
+  list(); if(TAB==='E') envList();
 }
 function zs(f){const tiers=[1,2,3,4,6,7].filter(t=>$('t'+t).checked);const on=tiers.includes(f.properties.t);return {renderer:R,color:f.properties.t===5?css('--muted'):tc(f.properties.t),weight:on?1.2:.6,dashArray:f.properties.t===5?'3 3':null,fill:f.properties.t!==5&&on,fillColor:tc(f.properties.t),fillOpacity:.18,opacity:on?.8:.35}}
 function list(){
@@ -910,15 +1034,17 @@ Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/mu
   ['t6','t7'].forEach(id=>$(id).addEventListener('input',()=>ensure().then(n=>n&&(fillTowns(),draw()))));
   UC.forEach((u,i)=>$('need').add(new Option(u,i)));
   $('need').addEventListener('input',()=>{$('needn').hidden=$('need').value==='';});
-  ['t1','t2','t3','t4','t6','t7','minac','maxd','hideres','hiderd','showz','need','needc'].forEach(id=>$(id).addEventListener('input',draw));
+  ['t1','t2','t3','t4','t6','t7','minac','maxd','hideres','hiderd','showz','need','needc','fwet','fflood','fsrp'].forEach(id=>$(id).addEventListener('input',draw));
   const lg=L.control({position:'bottomright'}); lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=`<div><i style="background:var(--hwy);height:4px"></i>Turnpike, Parkway, Interstate</div><div><i style="background:var(--us)"></i>US highway</div><div><i style="border-top:1px dashed var(--muted);height:0"></i>Reviewed zone, IOS not permitted</div>`;return d}; lg.addTo(map);
   draw(); $('loading').hidden=true;
-  map.on('moveend',()=>{list();ensure().then(n=>{if(n){fillTowns();draw()}})});
+  map.on('moveend',()=>{list();if(TAB==='E')envList();ensure().then(n=>{if(n){fillTowns();draw()}})});
 }).catch(e=>{console.error('LOADERR',e&&e.stack);$('loading').textContent='Map data did not load. Reload the page to try again.'});
 (()=>{const a=document.querySelector('aside'),t=$('ftog');t.onclick=()=>{const c=a.classList.toggle('closed');t.textContent=c?'Show filters':'Hide filters';t.setAttribute('aria-expanded',String(!c));setTimeout(()=>map.invalidateSize(),50)}})();
 function zoomTo(){ if(parcelLayer&&parcelLayer.getLayers().length) map.fitBounds(parcelLayer.getBounds(),{padding:[20,20]}) }
-function showTab(a){ $('tabA').setAttribute('aria-selected',a); $('tabP').setAttribute('aria-selected',!a); $('alerts').hidden=!a; $('list').hidden=a; }
-$('tabP').onclick=()=>showTab(false); $('tabA').onclick=()=>showTab(true);
+let TAB='P';
+function showTab(t){ TAB=t; [['P','list'],['A','alerts'],['E','envlist']].forEach(([k,id])=>{$('tab'+k).setAttribute('aria-selected',t===k);$(id).hidden=t!==k}); if(t==='E') envList(); }
+$('tabP').onclick=()=>showTab('P'); $('tabA').onclick=()=>showTab('A'); $('tabE').onclick=()=>showTab('E');
+fetch('data/env.json').then(r=>r.ok?r.json():null).then(j=>{ENV=j; if(P&&($('fwet').value||$('fflood').value||$('fsrp').value)) draw(); if(TAB==='E') envList();}).catch(e=>console.error('env',e));
 fetch('data/alerts.json').then(r=>r.ok?r.json():[]).then(A=>{
   $('acount').textContent=A.length||'';
   const el=$('alerts');
