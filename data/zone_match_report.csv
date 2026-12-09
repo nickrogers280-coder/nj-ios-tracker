@@ -105,8 +105,8 @@ Middletown,M-1,matched
 Neptune City,I,matched
 Neptune City,HC / C,matched
 Red Bank,I,matched
-Boonton,C-1,"NOT FOUND in atlas; codes=BP,OB,R1A,R1B,R20,R261,R30,R40,R81,RASH,RB"
-Boonton,I-1,"NOT FOUND in atlas; codes=BP,OB,R1A,R1B,R20,R261,R30,R40,R81,RASH,RB"
+Boonton,C-1,matched
+Boonton,I-1,matched
 Morris Township,I-21,matched
 Mount Olive,LI,matched
 Mount Olive,G-I,matched
@@ -161,7 +161,13 @@ Buena Vista,PVI,matched
 Mullica,PT,matched
 Mullica,DVC,matched
 Mullica,EVC,matched
-Mahwah,MUD-2,matched
+Mahwah,GI80,matched
+Mahwah,B40,matched
+Mahwah,B12,matched
+Mahwah,B200,matched
+Mahwah,CB360,matched
+Mahwah,IP120,matched
+Mahwah,ORP200 / OP200 / B10 / LOD,matched
 Ridgefield,E,matched
 Ridgefield,F,"NOT FOUND in atlas; codes=A,B,C,CH,D,E,EC,G,HI,IB,LIB,NB,O5MR,O7MR,OLR,OMH,OTH,PA,PU,RSR,RTH"
 Saddle Brook,I,matched
@@ -193,7 +199,7 @@ Randolph,I-2,matched
 Washington (Morris),C-2,"NOT FOUND in atlas; codes=B,C,CI,CR,EZ,H,HC,INS,MH,MUD,NC,O1,OMU,PACC,PI,PR1,PR2,PR3,PUD,R,SC,SSF"
 Wharton,MB,matched
 Wharton,I-1 / I-2 / I-3,matched
-Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=C,GB,MC,RA,RB"
+Barnegat,TC-CPHD / CC-CPHD,"NOT FOUND in atlas; codes=CM,CN,CPHD,CV,ML1,ML2,ML3,ML4,ML5,PA,PF,PI,PV,PW,R10,R15,R20,R40,R6,R75,RC,RC75,RH,RL,RL/AC,RM,RMF"
 Lakehurst,LI,matched
 Little Egg Harbor,LI,matched
 Clifton,M-2,matched
@@ -208,7 +214,8 @@ Washington Township (Warren),HC / GC,matched
 Carlstadt,HI,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
 Carlstadt,LI-I / LI-II,"NOT FOUND in atlas; codes=C,EC,LI,LIA,LIB,MCZ,RA,RZ,WR"
 East Rutherford,I,matched
-Ramsey,(industrial zones),"NOT FOUND in atlas; codes=B1,B1A,B2,B3,IP,LO,PUD,R1,R2,R3,R4,R5,R5A,T3,T6"
+Ramsey,I.P.,matched
+Ramsey,B-3,matched
 Teterboro,LID,"NOT FOUND in atlas; codes=A,I,RA,RA1,RA2"
 Wyckoff,L-1,matched
 Delran,*,no zoning map layer yet
@@ -226,14 +233,16 @@ Perth Amboy,M-1,matched
 Morris Plains,I,matched
 Morris Plains,L-1,matched
 Morris Plains,L-2,matched
-Mount Arlington,(all zones),"NOT FOUND in atlas; codes=B1,HMC,OB,OSGU,PUD,RA15,RA30,RA40,RA75,RC,RG5,RPRD,SRC,SRCB"
+Mount Arlington,B-1,matched
+Mount Arlington,OB,matched
 Riverdale,HB,matched
 Riverdale,I,matched
-Haledon,D / E,matched
+Haledon,D,matched
+Haledon,E,matched
 Kenilworth,(industrial zones),"NOT FOUND in atlas; codes=AC,BD,C,CE,CS,G,I,OR,P,R5,R5A,R6"
 Franklin Township (Warren),I,"NOT FOUND in atlas; codes=B,FV,HC,IC,LM,MV,NC,PAP,PHC,PI,PLM,PNC,PRR,RA"
 Franklin Township (Warren),HC,matched
-Hardwick,(conditional use zone),"NOT FOUND in atlas; codes=LD,P"
+Hardwick,LD,matched
 Weymouth,(zones listing bulk storage as accessory),"NOT FOUND in atlas; codes=PFA10,PFA20,PFA25,PFAMH,PVC,PVR"
 South Hackensack,C,matched
 Wood-Ridge,LIP,matched
