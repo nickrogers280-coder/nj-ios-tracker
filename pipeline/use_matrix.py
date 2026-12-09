@@ -207,18 +207,19 @@ Bayonne|IL-A : tt=X ma=A ac=A
 Bethlehem|MFG : ac=A
 Mahwah|GI80 : tt=P co=P eq=P ma=P
 Mahwah|B40 : tt=P vh=P ge=C
-Mahwah|B12 : tt=P vh=P ge=C
+Mahwah|IP120 : tp=C ct=C vh=C eq=C ge=C
+South Brunswick|LI-1 : co=P ge=P
+Clinton Township|ROM-1 : ma=A ge=X ac=A
+Clinton Township|ROM-2 : ma=A ac=A
 Ramsey|I.P. : ac=A tp=X re=X
 Ramsey|B-3 : ac=A tp=X re=X
 Delran|C-2 : ma=U
 Mount Arlington|B-1 : ac=A
 Mount Arlington|OB : ac=A
-Clinton Township|(commercial/industrial zones) : ma=A ac=A
 Old Bridge|EDO : ac=A
 Piscataway|LI-1 / LI-2 / LI-5 / M-1 / M-2 / M-5 : tt=A eq=A ma=A re=X ac=A
 South Amboy|M-1 : re=X ac=A
 Boonton Township|BP : vh=X ac=A
-Hanover|(industrial zones) : co=A eq=A re=X ge=X ac=A
 Lincoln Park|Airport Safety Area : tp=A ct=A
 Riverdale|I : vh=A
 Toms River|LI : ac=A

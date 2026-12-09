@@ -29,9 +29,14 @@ norm = lambda s: re.sub(r'[\s\-_.]', '', (s or '').upper())
 rows = list(csv.DictReader(open('/mnt/project-files/zoning/nj_ios_zones.csv')))
 juris = {a['attributes']['Jurisdiction'] for a in json.load(open(sys.argv[2]))['features'] if a['attributes']['Jurisdiction']}
 def jname(m):
+    # 'Franklin Township (Somerset)' -> atlas 'Franklin Township'; the county filter in the query picks the right one
+    m = re.sub(r'\s*\(.*\)$', '', m)
     if m in juris: return m
     c = [k for k in juris if k.lower().startswith(m.lower()) and k.lower() != 'little ferry']
-    return c[0] if c else None
+    if c: return c[0]
+    # 'Middlesex Borough' -> atlas 'Middlesex'; a few names the atlas spells differently
+    b = {'City of Orange Township': 'Orange', 'Peapack-Gladstone': 'Peapack and Gladstone'}.get(m) or re.sub(r'\s+(Borough|Township|Town|City|Village)$', '', m)
+    return b if b in juris else None
 
 NJTPA = {'Bergen','Essex','Hudson','Hunterdon','Middlesex','Monmouth','Morris','Ocean','Passaic','Somerset','Sussex','Union','Warren'}
 ALIAS = {}  # only codes confirmed by the zoning review (zoning_atlas_code) are used
@@ -41,10 +46,10 @@ for r in rows:
     if r['municipality'].startswith('NJSEA'): continue
     tier = int(r['ios_tier'][0])
     if tier == 6: continue
-    by_muni.setdefault(r['municipality'], []).append((r, tier))
+    by_muni.setdefault((r['municipality'], r['county']), []).append((r, tier))
 
 EXTRA = {'Pohatcong': ('https://services3.arcgis.com/4mb1fO9eRe47EZZx/arcgis/rest/services/Warren_County_Zoning_Map_WFL1/FeatureServer/3/query', 'Zone', 'Warren County zoning map GIS'), 'Bordentown Township': ('https://services3.arcgis.com/chwF3bwyEROFIr1k/arcgis/rest/services/Bordentown_Township_2022_Zoning_Geodatabase/FeatureServer/10/query', 'Zone_ABBR', 'Bordentown Twp zoning GIS (2022)')}
-for muni, lst in by_muni.items():
+for (muni, _cty), lst in by_muni.items():
     j = jname(muni)
     src_name = 'NJTPA Zoning Atlas (Jul 2026)'
     if muni in EXTRA:
@@ -68,7 +73,8 @@ for muni, lst in by_muni.items():
         if not feats:
             report.append((muni, '*', 'no zoning map layer yet')); continue
     else:
-        feats = geo(ATLAS, f"Jurisdiction='{j}'", 'Jurisdiction,County,Zoning_Code,Full_District_Name,Overlay')
+        cty = (lst[0][0].get('county') or '').replace("'", "''")
+        feats = geo(ATLAS, f"Jurisdiction='{j}' AND County='{cty}'", 'Jurisdiction,County,Zoning_Code,Full_District_Name,Overlay')
     codes = {}
     for f in feats:
         codes.setdefault(norm(f['properties']['Zoning_Code']), []).append(f)

@@ -712,6 +712,18 @@ aside{overflow:hidden}
 .item .t{font-weight:500;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .s{color:var(--muted);font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .ac{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;text-align:right}
+.tabs{display:flex;border-top:1px solid var(--line)}
+.tabs button{flex:1;padding:8px 6px;font:inherit;font-size:12.5px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+#acount{display:inline-block;min-width:16px;padding:0 5px;border-radius:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:600}
+#acount:empty{display:none}
+.alert{display:block;padding:9px 16px;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:inherit;font:inherit}
+.alert:hover,.alert:focus-visible{background:var(--land);outline:none}
+.alert .h{display:flex;gap:8px;align-items:baseline;font-size:13px;font-weight:500}
+.alert .b{font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;color:#fff}
+.alert .b.g{background:#15803d}.alert .b.l{background:#b91c1c}.alert .b.c{background:#6b7280}
+.alert .d{color:var(--muted);font-size:12px;margin-top:2px;line-height:1.4}
+.alert a{color:var(--accent)}
 .foot{padding:10px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.5}
 .foot a{color:var(--accent)}
 #map{height:100%;min-height:0;background:var(--bg)}
@@ -792,7 +804,9 @@ body{margin:0}
     <label class="chk"><input type="checkbox" id="hiderd">Hide lots in redevelopment areas</label>
     <label class="chk"><input type="checkbox" id="showz" checked>Show zone outlines</label>
   </div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabP" aria-selected="true">Largest parcels</button><button type="button" role="tab" id="tabA" aria-selected="false">Zoning alerts <span id="acount"></span></button></div>
   <div class="list" id="list"><div class="lh">Largest parcels in view</div></div>
+  <div class="list" id="alerts" hidden><div class="lh">Ordinances that gained or lost IOS zoning</div></div>
   <div class="foot">Zoning from each town's code (eCode360) and N.J.A.C. 19:4 for the Meadowlands. Zone lines: NJTPA Zoning Atlas, Jul 2026; NJSEA 2019. Parcels: NJ MOD-IV composite. Distance is to the nearest Turnpike, Parkway or Interstate ramp. Owners come from county tax records for the top targets so far; LLC principals come from deeds, mortgages and easements at the county clerk. Building square footage only shows where the tax record lists it. Satellite imagery by default; switch to the street map at top right. Verify zoning with the town before relying on it.</div>
 </aside>
 <div style="position:relative;min-height:0"><div id="map"></div><div class="loading" id="loading">Loading parcels…</div></div>
@@ -903,6 +917,23 @@ Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/mu
 }).catch(e=>{console.error('LOADERR',e&&e.stack);$('loading').textContent='Map data did not load. Reload the page to try again.'});
 (()=>{const a=document.querySelector('aside'),t=$('ftog');t.onclick=()=>{const c=a.classList.toggle('closed');t.textContent=c?'Show filters':'Hide filters';t.setAttribute('aria-expanded',String(!c));setTimeout(()=>map.invalidateSize(),50)}})();
 function zoomTo(){ if(parcelLayer&&parcelLayer.getLayers().length) map.fitBounds(parcelLayer.getBounds(),{padding:[20,20]}) }
+function showTab(a){ $('tabA').setAttribute('aria-selected',a); $('tabP').setAttribute('aria-selected',!a); $('alerts').hidden=!a; $('list').hidden=a; }
+$('tabP').onclick=()=>showTab(false); $('tabA').onclick=()=>showTab(true);
+fetch('data/alerts.json').then(r=>r.ok?r.json():[]).then(A=>{
+  $('acount').textContent=A.length||'';
+  const el=$('alerts');
+  if(!A.length){ el.insertAdjacentHTML('beforeend','<div class="alert"><div class="d">No zoning changes logged yet.</div></div>'); return; }
+  A.forEach(a=>{
+    const cls=a.change==='Gained'?'g':a.change==='Lost'?'l':'c';
+    const b=document.createElement('button'); b.type='button'; b.className='alert';
+    b.innerHTML=`<div class="h"><span class="b ${cls}">${esc(a.change)}</span><span>${esc(a.municipality)} · ${esc(a.zone_code)}</span></div>`+
+      `<div class="d">${esc(a.ordinance)}, adopted ${esc(a.adopted)}${a.effective?', effective '+esc(a.effective):''}. ${esc(a.tier_before)} → ${esc(a.tier_after)}.</div>`+
+      `<div class="d">${esc(a.summary)}${a.codified_on_ecode360==='No'?' Not yet in the online code.':''} <a href="${esc(a.source_url)}" target="_blank" rel="noopener">Source</a></div>`;
+    b.onclick=e=>{ if(e.target.tagName==='A') return; const co=$('county'); if([...co.options].some(o=>o.value===a.county)){ co.value=a.county; co.onchange&&co.onchange(); }
+      let n=0; const pick=()=>{ const tw=$('town'); if([...tw.options].some(o=>o.value===a.municipality)){ tw.value=a.municipality; tw.onchange&&tw.onchange(); } else if(++n<40) setTimeout(pick,250); }; pick(); };
+    el.appendChild(b);
+  });
+}).catch(()=>{});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(parcelLayer){draw(); hwyLayer.setStyle(hstyle)} });
 </script>
 
