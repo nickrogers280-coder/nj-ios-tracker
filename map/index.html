@@ -697,7 +697,14 @@ h1{font-family:var(--display);font-size:20px;margin:0;letter-spacing:.01em;text-
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 select,input[type=number]{width:100%;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--accent)}
-.list{overflow:auto;flex:1 0 260px;min-height:260px}
+.list{overflow:auto;flex:1 1 160px;min-height:120px}
+aside{overflow:hidden}
+.head{flex:none}
+.filters{flex:0 1 auto;min-height:90px;overflow-y:auto;scrollbar-width:thin;scrollbar-gutter:stable}
+.filters::-webkit-scrollbar{width:8px}.filters::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+.about{margin-top:4px}.about summary{cursor:pointer;color:var(--accent);font-size:12.5px}
+.foot{flex:none;max-height:58px;overflow-y:auto;scrollbar-width:thin}
+.ftog{display:none;margin-top:10px;width:100%;font:inherit;font-size:13px;font-weight:600;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
 .list .lh{padding:10px 16px 6px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);position:sticky;top:0;background:var(--panel)}
 .item{display:grid;grid-template-columns:4px 1fr auto;gap:10px;padding:8px 16px;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:inherit;font:inherit}
 .item:hover,.item:focus-visible{background:var(--land);outline:none}
@@ -734,7 +741,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;z-index:500;pointer-events:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  aside{max-height:46vh;border-right:0;border-bottom:1px solid var(--line)}
+  aside{max-height:62vh;border-right:0;border-bottom:1px solid var(--line)}
+  .ftog{display:block}
+  aside.closed .filters,aside.closed .list,aside.closed .foot{display:none}
+  aside{overflow-y:auto}
+  .foot{max-height:none}
+  .filters{flex:none;overflow:visible}
+  .list{flex:none;min-height:0;overflow:visible}
   .head,.filters{padding-right:max(16px,env(safe-area-inset-right,0px))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -748,10 +761,15 @@ body{margin:0}
 <aside>
   <div class="head">
     <h1>NJ IOS Parcel Map</h1>
-    <div class="sub">Blocks and lots in zones where industrial outdoor storage uses are allowed under current zoning (grandfathered uses excluded). Statewide. Reviewed towns show their IOS status; every other industrial zone in NJ shows as use review pending, and South Jersey towns without a zoning map show their industrial-class lots.</div>
+    <details class="about"><summary>About this map</summary><div class="sub">Blocks and lots in zones where industrial outdoor storage uses are allowed under current zoning (grandfathered uses excluded). Statewide. Reviewed towns show their IOS status; every other industrial zone in NJ shows as use review pending, and South Jersey towns without a zoning map show their industrial-class lots.</div>
+    </details>
     <div class="stats"><div class="stat"><b id="sN">–</b><span>Parcels shown</span></div><div class="stat"><b id="sA">–</b><span>Acres</span></div><div class="stat"><b id="sT">–</b><span>Towns</span></div></div>
+    <button class="ftog" id="ftog" type="button" aria-expanded="true">Hide filters</button>
   </div>
   <div class="filters">
+    <div><div class="lbl">Use needed</div><select id="need" style="width:100%"><option value="">Any use</option></select>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" id="needc" checked>Include conditional uses</label>
+      <div class="sub" id="needn" hidden>Only reviewed zones that allow this use are shown.</div></div>
     <div><div class="lbl">IOS status of zone</div>
       <div class="tiers">
         <label><input type="checkbox" id="t1" checked><span class="sw" style="background:var(--t1)"></span>Permitted by right</label>
@@ -770,9 +788,6 @@ body{margin:0}
       <div><div class="lbl">Min acres</div><input type="number" id="minac" min="0" step="0.5" value="1"></div>
       <div><div class="lbl">Interchange ≤ <span id="dlab">5</span> mi</div><input type="range" id="maxd" min="0.5" max="5" step="0.5" value="5"></div>
     </div>
-    <div><div class="lbl">Use needed</div><select id="need" style="width:100%"><option value="">Any use</option></select>
-      <label class="chk" style="margin-top:4px"><input type="checkbox" id="needc" checked>Include conditional uses</label>
-      <div class="sub" id="needn" hidden>Only reviewed zones that allow this use are shown.</div></div>
     <label class="chk"><input type="checkbox" id="hideres" checked>Hide lots used as homes, schools, churches, cemeteries</label>
     <label class="chk"><input type="checkbox" id="hiderd">Hide lots in redevelopment areas</label>
     <label class="chk"><input type="checkbox" id="showz" checked>Show zone outlines</label>
@@ -886,6 +901,7 @@ Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/mu
   draw(); $('loading').hidden=true;
   map.on('moveend',()=>{list();ensure().then(n=>{if(n){fillTowns();draw()}})});
 }).catch(e=>{console.error('LOADERR',e&&e.stack);$('loading').textContent='Map data did not load. Reload the page to try again.'});
+(()=>{const a=document.querySelector('aside'),t=$('ftog');t.onclick=()=>{const c=a.classList.toggle('closed');t.textContent=c?'Show filters':'Hide filters';t.setAttribute('aria-expanded',String(!c));setTimeout(()=>map.invalidateSize(),50)}})();
 function zoomTo(){ if(parcelLayer&&parcelLayer.getLayers().length) map.fitBounds(parcelLayer.getBounds(),{padding:[20,20]}) }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(parcelLayer){draw(); hwyLayer.setStyle(hstyle)} });
 </script>
