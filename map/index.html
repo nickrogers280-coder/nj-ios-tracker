@@ -757,6 +757,25 @@ aside{overflow:hidden}
 .leaflet-bar a{background:var(--panel);color:var(--ink);border-bottom-color:var(--line)}
 .leaflet-control-attribution{background:var(--panel)!important;color:var(--muted)!important}
 .mtoggle{display:none}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dash{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.dash:hover,.dash:focus-visible{background:var(--accent);color:var(--panel)}
+.srch{position:relative;margin-top:10px}
+.srch input{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:8px 30px 8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.srch input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch .x{position:absolute;right:4px;top:4px;width:26px;height:26px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;border-radius:4px}
+.srch .x:hover{color:var(--ink)}
+.sres{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:2000;background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:min(420px,60vh);overflow:auto}
+.sres button{display:grid;grid-template-columns:4px 1fr auto;gap:8px;width:100%;padding:7px 10px;border:0;border-top:1px solid var(--line);background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.sres button:first-child{border-top:0}
+.sres button[aria-selected="true"],.sres button:hover{background:var(--land)}
+.sres .t{font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sres .s{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sres .ac{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.sres .bar{border-radius:2px}
+.sres .msg{padding:9px 10px;font-size:12.5px;color:var(--muted)}
+.pp .hid{font-size:11.5px;background:var(--land);border-radius:4px;padding:4px 6px;margin-bottom:6px;color:var(--muted)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;z-index:500;pointer-events:none}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
@@ -779,9 +798,10 @@ body{margin:0}
 <div class="app">
 <aside>
   <div class="head">
-    <h1>NJ IOS Parcel Map</h1>
+    <div class="hrow"><h1>NJ IOS Parcel Map</h1><a class="dash" href="https://claude.ai/artifact/LGdfKBmnjjBLq6BAzeY24G" target="_blank" rel="noopener" title="Per-town IOS review status, zone counts and alerts">Town status dashboard ↗</a></div>
     <details class="about"><summary>About this map</summary><div class="sub">Blocks and lots in zones where industrial outdoor storage uses are allowed under current zoning (grandfathered uses excluded). Statewide. Reviewed towns show their IOS status; every other industrial zone in NJ shows as use review pending, and South Jersey towns without a zoning map show their industrial-class lots.</div>
     </details>
+    <div class="srch" role="search"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Town + block/lot, address, owner, NJDEP case" aria-label="Search lots" aria-controls="sres" aria-expanded="false"><button class="x" id="qx" type="button" aria-label="Clear search" hidden>×</button><div class="sres" id="sres" role="listbox" hidden></div></div>
     <div class="stats"><div class="stat"><b id="sN">–</b><span>Parcels shown</span></div><div class="stat"><b id="sA">–</b><span>Acres</span></div><div class="stat"><b id="sT">–</b><span>Towns</span></div></div>
     <button class="ftog" id="ftog" type="button" aria-expanded="true">Hide filters</button>
   </div>
@@ -842,7 +862,7 @@ const satLabels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/service
 const baseStreet=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'});
 const satellite=L.layerGroup([baseSat,satLabels]).addTo(map);
 const R=L.canvas({padding:.3,tolerance:3});
-let IDX=null,LOADED=new Set(),LOADING=new Set(),P=null,Z=null,parcelLayer=null,zoneLayer=null,hwyLayer=null,muniLayer=null,hwyLabels=[];
+let fillTowns=()=>{},IDX=null,LOADED=new Set(),LOADING=new Set(),P=null,Z=null,parcelLayer=null,zoneLayer=null,hwyLayer=null,muniLayer=null,hwyLabels=[];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function centroid(g){const b=L.geoJSON(g).getBounds().getCenter();return b}
 function money(v){return v==null||v===''||isNaN(+v)?'–':'$'+Math.round(+v).toLocaleString()}
@@ -1029,7 +1049,7 @@ Promise.all(['data/parcels.json','data/zones.json','data/highways.json','data/mu
   hwyLayer=L.geoJSON(h,{renderer:R,style:hstyle}).addTo(map);
   zoneLayer=L.geoJSON(z,{renderer:R,style:zs,interactive:false});
   const cos=[...new Set([...P.features.map(f=>f.properties.c),...Object.keys(IDX.counties)])].filter(Boolean).sort(); cos.forEach(c=>$('county').add(new Option(c,c)));
-  const fillTowns=()=>{const co=$('county').value;const ts=[...new Set(P.features.filter(f=>!co||f.properties.c===co).map(f=>P.zones[f.properties.k].m))].sort();$('town').innerHTML='<option value="">All towns</option>';ts.forEach(t=>$('town').add(new Option(t,t)))};
+  fillTowns=()=>{const co=$('county').value;const ts=[...new Set(P.features.filter(f=>!co||f.properties.c===co).map(f=>P.zones[f.properties.k].m))].sort();const cur=$('town').value;$('town').innerHTML='<option value="">All towns</option>';ts.forEach(t=>$('town').add(new Option(t,t)));if(ts.includes(cur))$('town').value=cur};
   fillTowns(); $('county').onchange=()=>{ensure().then(()=>{fillTowns();draw();zoomTo()})}; $('town').onchange=()=>{draw();zoomTo()};
   ['t6','t7'].forEach(id=>$(id).addEventListener('input',()=>ensure().then(n=>n&&(fillTowns(),draw()))));
   UC.forEach((u,i)=>$('need').add(new Option(u,i)));
@@ -1060,6 +1080,148 @@ fetch('data/alerts.json').then(r=>r.ok?r.json():[]).then(A=>{
     el.appendChild(b);
   });
 }).catch(()=>{});
+// ---------- search bar: town + block/lot, address, owner, NJDEP case ----------
+let S=null,SP=null,SH=null,SEL=-1,SROWS=[],HIT=null;
+const CP={};
+map.createPane('hitPane').style.zIndex=460;
+const HR=L.svg({pane:'hitPane'});
+const NRM=s=>' '+String(s??'').toUpperCase().replace(/[^A-Z0-9.]+/g,' ').replace(/(^|\s)\.+|\.+(?=\s|$)/g,' ').trim()+' ';
+const numEq=(a,b)=>{a=String(a).trim();b=String(b).trim();if(a.toUpperCase()===b.toUpperCase())return true;const x=parseFloat(a),y=parseFloat(b);return !isNaN(x)&&!isNaN(y)&&x===y&&/^[\d.]+$/.test(a)&&/^[\d.]+$/.test(b)};
+function loadSearch(){
+  if(SP) return SP;
+  SP=fetch('data/search.json').then(r=>r.json()).then(j=>{S=j;
+    SH=S.lots.map(r=>{const tw=S.towns[r[0]];return [NRM(tw[0]+' '+tw[1]),NRM(r[6]),NRM(r[7])]});
+    S.siteH=S.sites.map(x=>NRM(x[1]+' '+x[2]));
+    return S}).catch(e=>{SP=null;throw e});
+  return SP;
+}
+function parseQ(raw){
+  let q=' '+raw.toUpperCase().replace(/[,;#]+/g,' ')+' ', blk=null, lot=null, qual=null;
+  q=q.replace(/\s(?:BLOCK|BLK|B)\s*:?\s*([0-9][0-9A-Z.]*)(?=\s)/,(m,x)=>{blk=x;return ' '});
+  q=q.replace(/\s(?:LOT|LT|L)\s*:?\s*([0-9][0-9A-Z.]*)(?=\s)/,(m,x)=>{lot=x;return ' '});
+  q=q.replace(/\s(?:QUAL|QUALIFIER|Q)\s*:?\s*([0-9A-Z.\-]+)(?=\s)/,(m,x)=>{qual=x;return ' '});
+  if(!blk&&!lot) q=q.replace(/\s([0-9][0-9A-Z.]*)\s*\/\s*([0-9][0-9A-Z.]*)(?=\s)/,(m,x,y)=>{blk=x;lot=y;return ' '});
+  const toks=NRM(q).trim().split(' ').filter(t=>t&&!['BLOCK','LOT','NJ'].includes(t));
+  return {blk,lot,qual,toks};
+}
+function runSearch(raw){
+  const Q=parseQ(raw), out=[];
+  if(!Q.toks.length&&!Q.blk&&!Q.lot) return out;
+  // NJDEP cases: by Preferred ID, or by case name / address
+  if(!Q.blk&&!Q.lot){
+    const id=raw.trim().toUpperCase().replace(/\s+/g,'');
+    S.sites.forEach((x,i)=>{let sc=0;
+      if(id.length>=4&&(x[0].toUpperCase()===id||x[0].replace(/^0+/,'')===id.replace(/^0+/,''))) sc=500;
+      else if(Q.toks.length&&Q.toks.every(t=>S.siteH[i].includes(' '+t))) sc=40+(ACT(x[3])?5:0);
+      if(sc) out.push({k:'s',i,sc});});
+  }
+  // Lots
+  S.lots.forEach((r,i)=>{
+    if(Q.blk&&!numEq(r[3],Q.blk)) return; if(Q.lot&&!numEq(r[4],Q.lot)) return; if(Q.qual&&!numEq(r[5],Q.qual)) return;
+    let sc=(Q.blk?60:0)+(Q.lot?60:0), nums=[];
+    const [th,ah,oh]=SH[i];
+    for(const t of Q.toks){ const w=' '+t;
+      if(/^\d[\dA-Z.]*$/.test(t)){ nums.push(t);
+        if(!Q.blk&&numEq(r[3],t)) sc+=30; else if(!Q.lot&&numEq(r[4],t)) sc+=25; else if(ah.includes(w)) sc+=ah.startsWith(w)?20:6; else if(oh.includes(w)) sc+=4; else return; continue; }
+      if(th.includes(w)) sc+=th.startsWith(w)?18:12; else if(ah.includes(w)) sc+=8; else if(oh.includes(w)) sc+=10; else return;
+    }
+    if(!Q.blk&&!Q.lot&&nums.length>=2&&numEq(r[3],nums[0])&&numEq(r[4],nums[1])) sc+=80;
+    out.push({k:'l',i,sc:sc+(r[8]<=2?2:0)});
+  });
+  out.sort((a,b)=>b.sc-a.sc||(a.k==='l'&&b.k==='l'?(S.lots[b.i][9]||0)-(S.lots[a.i][9]||0):0));
+  // Whole-town shortcut when the words name a town
+  const words=Q.toks.filter(t=>!/^\d/.test(t)).join(' ');
+  if(words&&!Q.blk&&!Q.lot&&Q.toks.every(t=>!/^\d/.test(t))){
+    const tm=S.towns.map((t,i)=>[t,i]).filter(([t])=>NRM(t[0]).includes(' '+words)).slice(0,2);
+    tm.reverse().forEach(([t,i])=>out.unshift({k:'t',i,sc:999}));
+  }
+  return out;
+}
+function lotLabel(r){const tw=S.towns[r[0]];return {t:r[6]||('Block '+r[3]+' Lot '+r[4]),s:`${tw[0]} · B ${r[3]} L ${r[4]}${r[5]?' Q '+r[5]:''}${r[7]?' · '+r[7]:''}`}}
+function renderRes(rows,head){
+  const el=$('sres'); SROWS=rows; SEL=rows.length?0:-1;
+  if(!rows.length){ el.innerHTML='<div class="msg">No lots match. Try a town plus block and lot (Carlstadt 120 18), a street address, an owner name, or an NJDEP Preferred ID.</div>'; }
+  else el.innerHTML=(head?`<div class="msg">${head}</div>`:'')+rows.map((o,n)=>{
+    if(o.k==='t'){const t=S.towns[o.i];const c=S.lots.filter(r=>r[0]===o.i).length;return `<button type="button" role="option" data-n="${n}"><span class="bar" style="background:var(--accent)"></span><span style="min-width:0"><div class="t">Show all of ${esc(t[0])}</div><div class="s">${esc(t[1]||'')}${t[1]?' County · ':''}${c.toLocaleString()} lots</div></span><span class="ac">town</span></button>`}
+    if(o.k==='s'){const x=S.sites[o.i];return `<button type="button" role="option" data-n="${n}"><span class="bar" style="background:${ACT(x[3])?'#b91c1c':'#6b7280'}"></span><span style="min-width:0"><div class="t">${esc(x[1]||'NJDEP case')}</div><div class="s">NJDEP case ${esc(x[0])} · ${esc(x[3])}${x[2]?' · '+esc(x[2]):''}</div></span><span class="ac">${x[4].length} lot${x[4].length>1?'s':''}</span></button>`}
+    const r=S.lots[o.i],lb=lotLabel(r);return `<button type="button" role="option" data-n="${n}"><span class="bar" style="background:${tc(r[8])}"></span><span style="min-width:0"><div class="t">${esc(lb.t)}</div><div class="s">${esc(lb.s)}</div></span><span class="ac">${r[9]!=null?(+r[9]).toFixed(1)+' ac':''}</span></button>`;
+  }).join('');
+  el.hidden=false; $('q').setAttribute('aria-expanded','true'); markSel();
+}
+function markSel(){ $('sres').querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===SEL)); if(n===SEL) b.scrollIntoView({block:'nearest'})}); }
+function closeRes(){ $('sres').hidden=true; $('q').setAttribute('aria-expanded','false'); }
+function loadCounty(file){
+  if(!file) return Promise.resolve();
+  const c=Object.keys(IDX.counties).find(k=>IDX.counties[k].f===file);
+  if(!c||LOADED.has(c)) return Promise.resolve();
+  if(CP[c]) return CP[c];
+  if(LOADING.has(c)) return new Promise(res=>{const w=()=>LOADED.has(c)?res():setTimeout(w,150);w()});
+  LOADING.add(c); $('loading').hidden=false; $('loading').textContent='Loading '+c+'…';
+  return CP[c]=fetch('data/'+file).then(r=>r.json()).then(j=>{P.features.push(...j.features);LOADED.add(c);LOADING.delete(c);$('loading').hidden=true;lazyNote();fillTowns();draw()});
+}
+function pick(o){
+  if(o.k==='t'){ const t=S.towns[o.i]; closeRes(); $('q').value=t[0];
+    const has=()=>[...$('town').options].some(x=>x.value===t[0]);
+    const go=()=>{ fillTowns(); if(!has()){ $('county').value=''; fillTowns(); } $('town').value=t[0]; draw(); zoomTo(); };
+    const co=$('county'); if(t[1]&&[...co.options].some(x=>x.value===t[1])){ co.value=t[1]; ensure().then(()=>{fillTowns();go()}); } else go();
+    return; }
+  if(o.k==='s'){ const x=S.sites[o.i]; if(x[4].length===1) return goLot(x[4][0],x);
+    return renderRes(x[4].map(i=>({k:'l',i,sc:0,site:x})),`NJDEP case ${esc(x[0])} · ${esc(x[1])} is on ${x[4].length} lots:`); }
+  goLot(o.i,o.site);
+}
+function goLot(i){
+  if(!P||!IDX) return setTimeout(()=>goLot(i),200);
+  const r=S.lots[i], tw=S.towns[r[0]], file=S.files[r[1]];
+  closeRes(); $('q').value=`${tw[0]} block ${r[3]} lot ${r[4]}${r[5]?' qual '+r[5]:''}`;
+  history.replaceState(null,'','#q='+encodeURIComponent($('q').value));
+  $('loading').hidden=false; $('loading').textContent='Finding lot…';
+  loadCounty(file).then(()=>{
+    const f=P.features.find(f=>{const p=f.properties;return p.k===r[2]&&p.b===r[3]&&p.l===r[4]&&(p.q||'').trim()===r[5]});
+    $('loading').hidden=true;
+    if(!f){ renderRes([], ''); $('sres').innerHTML='<div class="msg">That lot is in the index but its shape did not load. Reload the page and try again.</div>'; return; }
+    showHit(f);
+  }).catch(e=>{console.error(e);$('loading').textContent='That county did not load. Reload to try again.'});
+}
+function showHit(f){
+  if(HIT) map.removeLayer(HIT);
+  const shown=filt()(f);
+  HIT=L.geoJSON(f,{renderer:HR,style:{color:'#00e5ff',weight:3.5,opacity:1,fillColor:'#00e5ff',fillOpacity:.12}});
+  HIT.eachLayer(l=>{l.bindPopup(()=>(shown?'':'<div class="pp"><div class="hid">Hidden by your current filters. Shown because you searched for it.</div></div>')+popup(f),{maxWidth:330,maxHeight:520});
+    l.on('popupopen',ev=>{const el=ev.popup.getElement().querySelector('[data-live]');if(el)liveCheck(f,el)});});
+  HIT.addTo(map); $('qx').hidden=false;
+  map.fitBounds(HIT.getBounds(),{maxZoom:18,padding:[40,40],animate:false});
+  HIT.eachLayer(l=>l.openPopup());
+}
+function clearSearch(){ $('q').value=''; closeRes(); $('qx').hidden=true; if(HIT){map.removeLayer(HIT);HIT=null} if(location.hash.startsWith('#q=')) history.replaceState(null,'',location.pathname+location.search); }
+let STO=null;
+function onQ(){
+  const v=$('q').value; $('qx').hidden=!v&&!HIT; clearTimeout(STO);
+  if(v.trim().length<2){ closeRes(); return; }
+  STO=setTimeout(()=>{
+    if(!S){ $('sres').innerHTML='<div class="msg">Loading the search index…</div>'; $('sres').hidden=false; }
+    loadSearch().then(()=>{ if($('q').value!==v) return; renderRes(runSearch(v).slice(0,14)); })
+      .catch(()=>{ $('sres').innerHTML='<div class="msg">The search index did not load. Reload to try again.</div>'; $('sres').hidden=false; });
+  },120);
+}
+$('q').addEventListener('focus',()=>{loadSearch().catch(()=>{}); if($('q').value.trim().length>=2&&SROWS.length) {$('sres').hidden=false}});
+$('q').addEventListener('input',onQ);
+$('q').addEventListener('keydown',e=>{
+  const open=!$('sres').hidden;
+  if(e.key==='ArrowDown'&&open&&SROWS.length){SEL=Math.min(SEL+1,SROWS.length-1);markSel();e.preventDefault()}
+  else if(e.key==='ArrowUp'&&open&&SROWS.length){SEL=Math.max(SEL-1,0);markSel();e.preventDefault()}
+  else if(e.key==='Enter'){e.preventDefault(); if(open&&SROWS[SEL]) pick(SROWS[SEL]); else onQ();}
+  else if(e.key==='Escape'){closeRes()}
+});
+$('sres').addEventListener('mousedown',e=>e.preventDefault());
+$('sres').addEventListener('click',e=>{const b=e.target.closest('button[data-n]'); if(b) pick(SROWS[+b.dataset.n]);});
+$('q').addEventListener('blur',()=>setTimeout(closeRes,150));
+$('qx').onclick=clearSearch;
+// Shareable links: …/#q=Carlstadt block 120 lot 18 opens that lot
+function fromHash(){ if(!location.hash.startsWith('#q=')) return; const v=decodeURIComponent(location.hash.slice(3)); $('q').value=v;
+  const wait=()=>{ if(!P||!IDX) return setTimeout(wait,200);
+    loadSearch().then(()=>{ const r=runSearch(v); if(r.length&&r[0].k==='l'&&(r.length===1||r[0].sc>r[1].sc)) goLot(r[0].i); else { $('q').focus(); renderRes(r.slice(0,14)); } }); };
+  wait(); }
+fromHash();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(parcelLayer){draw(); hwyLayer.setStyle(hstyle)} });
 </script>
 
